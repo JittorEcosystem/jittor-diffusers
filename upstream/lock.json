@@ -4,11 +4,32 @@
   "repository": "https://github.com/huggingface/diffusers",
   "version": "v0.43.0",
   "commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
-  "snapshot": false,
+  "snapshot": "selected-tests",
   "examples": {
     "examples/inference": "dir",
     "examples/text_to_image": "dir",
     "examples/dreambooth": "dir"
   },
-  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit. This repository vendors no package code and no examples; upstream/snapshot/ keeps only the selected official tests and the licence, each with its SHA-256 in files.",
+  "files": {
+    "tests/conftest.py": "8b97e24fa41408a3a20ead4520c75672d89fef884e1fdc60eea52e37fe66399a",
+    "tests/testing_utils.py": "bd31a2a341380489e9f5d9986fec0aeb814f5ea2da066559f06de45bfa2da511",
+    "tests/schedulers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/schedulers/test_scheduler_ddim.py": "71cb44f3a9ce1d9b3eeab0dbe0a595d5f112ba0a99a2749e8900bd3fcea5a1eb",
+    "tests/schedulers/test_scheduler_ddpm.py": "dba4fd215d68cc7d4f100b590459d318d8acb69b2902417e7bcccd126dd748c3"
+  },
+  "snapshot_root": "upstream/snapshot",
+  "license": {
+    "path": "LICENSE",
+    "source": "LICENSE",
+    "sha256": "f9e2070c247517b1ddf65f7b11b393484a18da91a958fd18a97bd0f241c3125c"
+  },
+  "test_suites": {
+    "smoke": [
+      "tests/schedulers/test_scheduler_ddim.py"
+    ],
+    "schedulers": [
+      "tests/schedulers/test_scheduler_ddpm.py"
+    ]
+  }
 }
