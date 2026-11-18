@@ -6,7 +6,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [Unit tests](testing.md) | Unverified | Unverified | Unverified | Unverified |
+| [Unit tests](testing.md) | Unverified | Unverified | Unverified | Verified |
 | [Advanced diffusion training](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/advanced_diffusion_training) | Unverified | Unverified | Not applicable | Unverified |
 | [Amused training](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | Unverified | Unverified | Not applicable | Unverified |
 | [CogVideo](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | Unverified | Unverified | Not applicable | Unverified |

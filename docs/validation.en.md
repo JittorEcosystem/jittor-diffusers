@@ -17,7 +17,12 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Unverified |
 | AMD / ROCm | Unverified |
-| Ascend | Unverified |
+| Ascend | Verified |
+
+**Official suites / Ascend**
+
+- `smoke`: 38 collected, 38 passed, 0 failed, 0 skipped; hardware Ascend 910B3; commit `e84bda1c0005`
+  runtime: `2.0.2 wheel + 0bb6cca463 + bb75d85f61` (the pinned 2.0.2 build plus the listed compatibility fixes)
 
 <a id="advanced-diffusion-training"></a>
 
