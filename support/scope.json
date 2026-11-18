@@ -14,11 +14,11 @@
   ],
   "cases": [
     {
-      "id": "inference",
-      "example": "examples/inference",
+      "id": "advanced-diffusion-training",
+      "example": "examples/advanced_diffusion_training",
       "title": {
-        "zh": "推理流水线（image-to-image / inpainting）",
-        "en": "Inference pipelines (image-to-image, inpainting)"
+        "zh": "高级扩散训练",
+        "en": "Advanced diffusion training"
       },
       "official_paths": [],
       "backends": {
@@ -38,15 +38,14 @@
         "ascend": {
           "status": "unverified"
         }
-      },
-      "entry": "image_to_image.py"
+      }
     },
     {
-      "id": "text-to-image",
-      "example": "examples/text_to_image",
+      "id": "amused",
+      "example": "examples/amused",
       "title": {
-        "zh": "文生图 LoRA 微调",
-        "en": "Text-to-image LoRA fine-tuning"
+        "zh": "Amused 模型训练",
+        "en": "Amused training"
       },
       "official_paths": [],
       "backends": {
@@ -66,15 +65,257 @@
         "ascend": {
           "status": "unverified"
         }
+      }
+    },
+    {
+      "id": "cogvideo",
+      "example": "examples/cogvideo",
+      "title": {
+        "zh": "CogVideo 视频生成",
+        "en": "CogVideo"
       },
-      "entry": "train_text_to_image_lora.py"
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "cogview4-control",
+      "example": "examples/cogview4-control",
+      "title": {
+        "zh": "CogView4 控制",
+        "en": "CogView4 control"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "community",
+      "example": "examples/community",
+      "title": {
+        "zh": "社区示例",
+        "en": "Community examples"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "consistency-distillation",
+      "example": "examples/consistency_distillation",
+      "title": {
+        "zh": "一致性蒸馏",
+        "en": "Consistency distillation"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "controlnet",
+      "example": "examples/controlnet",
+      "title": {
+        "zh": "ControlNet",
+        "en": "ControlNet"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "cosmos",
+      "example": "examples/cosmos",
+      "title": {
+        "zh": "Cosmos 视频生成",
+        "en": "Cosmos"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "cosmos3",
+      "example": "examples/cosmos3",
+      "title": {
+        "zh": "Cosmos3 视频生成",
+        "en": "Cosmos3"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "custom-diffusion",
+      "example": "examples/custom_diffusion",
+      "title": {
+        "zh": "自定义扩散",
+        "en": "Custom diffusion"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "discrete-diffusion",
+      "example": "examples/discrete_diffusion",
+      "title": {
+        "zh": "离散扩散",
+        "en": "Discrete diffusion"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
     },
     {
       "id": "dreambooth",
       "example": "examples/dreambooth",
       "title": {
-        "zh": "DreamBooth LoRA 微调",
-        "en": "DreamBooth LoRA fine-tuning"
+        "zh": "DreamBooth",
+        "en": "DreamBooth"
       },
       "official_paths": [],
       "backends": {
@@ -94,8 +335,412 @@
         "ascend": {
           "status": "unverified"
         }
+      }
+    },
+    {
+      "id": "flux-control",
+      "example": "examples/flux-control",
+      "title": {
+        "zh": "Flux 控制",
+        "en": "Flux control"
       },
-      "entry": "train_dreambooth_lora.py"
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "inference",
+      "example": "examples/inference",
+      "title": {
+        "zh": "推理",
+        "en": "Inference"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "instruct-pix2pix",
+      "example": "examples/instruct_pix2pix",
+      "title": {
+        "zh": "InstructPix2Pix",
+        "en": "InstructPix2Pix"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "kandinsky2-2",
+      "example": "examples/kandinsky2_2",
+      "title": {
+        "zh": "Kandinsky 2.2",
+        "en": "Kandinsky 2.2"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "model-search",
+      "example": "examples/model_search",
+      "title": {
+        "zh": "模型搜索",
+        "en": "Model search"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "profiling",
+      "example": "examples/profiling",
+      "title": {
+        "zh": "性能分析",
+        "en": "Profiling"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "reinforcement-learning",
+      "example": "examples/reinforcement_learning",
+      "title": {
+        "zh": "强化学习",
+        "en": "Reinforcement learning"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "research-projects",
+      "example": "examples/research_projects",
+      "title": {
+        "zh": "研究项目",
+        "en": "Research projects"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "server-async",
+      "example": "examples/server-async",
+      "title": {
+        "zh": "异步服务端",
+        "en": "Async server"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "server",
+      "example": "examples/server",
+      "title": {
+        "zh": "服务端",
+        "en": "Server"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "t2i-adapter",
+      "example": "examples/t2i_adapter",
+      "title": {
+        "zh": "T2I-Adapter",
+        "en": "T2I-Adapter"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "text-to-image",
+      "example": "examples/text_to_image",
+      "title": {
+        "zh": "文生图",
+        "en": "Text-to-image"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "textual-inversion",
+      "example": "examples/textual_inversion",
+      "title": {
+        "zh": "文本反演",
+        "en": "Textual inversion"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "unconditional-image-generation",
+      "example": "examples/unconditional_image_generation",
+      "title": {
+        "zh": "无条件图像生成",
+        "en": "Unconditional image generation"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "vqgan",
+      "example": "examples/vqgan",
+      "title": {
+        "zh": "VQGAN",
+        "en": "VQGAN"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
     }
   ],
   "upstream_features": []
