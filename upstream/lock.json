@@ -40,7 +40,11 @@
     "tests/testing_utils.py": "bd31a2a341380489e9f5d9986fec0aeb814f5ea2da066559f06de45bfa2da511",
     "tests/schedulers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/schedulers/test_scheduler_ddim.py": "71cb44f3a9ce1d9b3eeab0dbe0a595d5f112ba0a99a2749e8900bd3fcea5a1eb",
-    "tests/schedulers/test_scheduler_ddpm.py": "dba4fd215d68cc7d4f100b590459d318d8acb69b2902417e7bcccd126dd748c3"
+    "tests/schedulers/test_scheduler_ddpm.py": "dba4fd215d68cc7d4f100b590459d318d8acb69b2902417e7bcccd126dd748c3",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/schedulers/test_schedulers.py": "4e41c6c4863061cc40edf14cdcfbaffa624249592d1f5b3711cca6087293dc02",
+    "tests/others/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/others/test_utils.py": "118ed29e67e5d9ce2aea6fd0f90a372ae153f1c07d35bad293ebf0798dac041c"
   },
   "snapshot_root": "upstream/snapshot",
   "license": {

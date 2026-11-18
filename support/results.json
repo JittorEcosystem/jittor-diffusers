@@ -6,5 +6,97 @@
     "command": "python tools/run_host_tests.py"
   },
   "official_runs": {},
-  "suites": {}
+  "suites": {
+    "smoke:ascend": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "tests/schedulers/test_scheduler_ddim.py"
+        ]
+      },
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/diffusers-smoke.json.junit.xml",
+        "tests/schedulers/test_scheduler_ddim.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_add_noise_device",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_compatibles",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_deprecated_kwargs",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_from_pretrained",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_from_save_pretrained",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_getattr_is_correct",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_scheduler_outputs_equivalence",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_scheduler_public_api",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_step_shape",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.SchedulerCommonTest::test_trained_betas",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_add_noise_device",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_betas",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_clip_sample",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_compatibles",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_deprecated_kwargs",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_eta",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_from_pretrained",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_from_save_pretrained",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_full_loop_no_noise",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_full_loop_with_no_set_alpha_to_one",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_full_loop_with_noise",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_full_loop_with_set_alpha_to_one",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_full_loop_with_v_prediction",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_getattr_is_correct",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_inference_steps",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_prediction_type",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_rescale_betas_zero_snr",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_scheduler_outputs_equivalence",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_scheduler_public_api",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_schedules",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_step_shape",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_steps_offset",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_thresholding",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_time_indices",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_timestep_spacing",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_timesteps",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_trained_betas",
+        "upstream.snapshot.tests.schedulers.test_scheduler_ddim.DDIMSchedulerTest::test_variance"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [],
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.43.0"
+      },
+      "recorded_at": "2026-11-18T15:02:08.316712+00:00",
+      "collected": 38,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "cherry_picks": [
+        {
+          "commit": "0bb6cca463",
+          "summary": "compat: Tensor.lerp (functional method form)"
+        },
+        {
+          "commit": "bb75d85f61",
+          "summary": "core: Var.__format__ prints multi-element tensors like torch"
+        }
+      ],
+      "runtime_patch": "2.0.2 wheel + 0bb6cca463 + bb75d85f61"
+    }
+  }
 }
