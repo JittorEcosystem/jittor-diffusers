@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "package": "diffusers",
+  "repository": "https://github.com/huggingface/diffusers",
+  "version": "v0.43.0",
+  "commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+  "snapshot": false,
+  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+}

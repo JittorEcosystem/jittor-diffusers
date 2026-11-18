@@ -1,10 +1,59 @@
 # Validation
 
-Host contracts for this checkout are in `docs/testing.md`; device claims require real execution to fill in.
+[中文](validation.md) · [English](validation.en.md)
 
-| id | task | state |
+Rendered from the same scope and evidence as the support table; every task has a fixed section.
+
+[支持范围](support.md) · [测试说明](testing.md)
+
+<a id="unit-tests"></a>
+
+## Unit tests
+
+Recorded host: 8 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, example parsing and packaging only; no device acceptance.
+
+| Device | Result |
+| --- | --- |
+| CPU | Verified |
+| NVIDIA / CUDA | Unverified |
+| AMD / ROCm | Unverified |
+| Ascend | Unverified |
+
+<a id="schedulers"></a>
+
+## Scheduler and pipeline math
+
+Example: [`examples/schedulers.py`](../examples/schedulers.py)
+
+| Device | Result | Uncovered |
 | --- | --- | --- |
-| `unit-tests` | Host contracts (pin / documentation generation / packaging) | verified |
-| `schedulers` | Scheduler and pipeline math | unverified |
-| `attention-processors` | Attention processors and SDPA | unverified |
-| `vae` | VAE encode/decode | unverified |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="attention-processors"></a>
+
+## Attention processors and SDPA
+
+Example: [`examples/attention-processors.py`](../examples/attention-processors.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="vae"></a>
+
+## VAE encode/decode
+
+Example: [`examples/vae.py`](../examples/vae.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
