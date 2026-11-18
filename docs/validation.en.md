@@ -32,7 +32,7 @@ Upstream example: [`examples/advanced_diffusion_training`](https://github.com/hu
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -45,7 +45,7 @@ Upstream example: [`examples/amused`](https://github.com/huggingface/diffusers/t
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -58,7 +58,7 @@ Upstream example: [`examples/cogvideo`](https://github.com/huggingface/diffusers
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -71,7 +71,7 @@ Upstream example: [`examples/cogview4-control`](https://github.com/huggingface/d
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -84,7 +84,7 @@ Upstream example: [`examples/community`](https://github.com/huggingface/diffuser
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -97,7 +97,7 @@ Upstream example: [`examples/consistency_distillation`](https://github.com/huggi
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -110,7 +110,7 @@ Upstream example: [`examples/controlnet`](https://github.com/huggingface/diffuse
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -123,7 +123,7 @@ Upstream example: [`examples/cosmos`](https://github.com/huggingface/diffusers/t
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -136,7 +136,7 @@ Upstream example: [`examples/cosmos3`](https://github.com/huggingface/diffusers/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -149,7 +149,7 @@ Upstream example: [`examples/custom_diffusion`](https://github.com/huggingface/d
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -162,7 +162,7 @@ Upstream example: [`examples/discrete_diffusion`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -175,7 +175,7 @@ Upstream example: [`examples/dreambooth`](https://github.com/huggingface/diffuse
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -188,7 +188,7 @@ Upstream example: [`examples/flux-control`](https://github.com/huggingface/diffu
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -201,7 +201,7 @@ Upstream example: [`examples/inference`](https://github.com/huggingface/diffuser
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -214,7 +214,7 @@ Upstream example: [`examples/instruct_pix2pix`](https://github.com/huggingface/d
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -227,7 +227,7 @@ Upstream example: [`examples/kandinsky2_2`](https://github.com/huggingface/diffu
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -240,7 +240,7 @@ Upstream example: [`examples/model_search`](https://github.com/huggingface/diffu
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -253,7 +253,7 @@ Upstream example: [`examples/profiling`](https://github.com/huggingface/diffuser
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -266,7 +266,7 @@ Upstream example: [`examples/reinforcement_learning`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -279,7 +279,7 @@ Upstream example: [`examples/research_projects`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -292,7 +292,7 @@ Upstream example: [`examples/server-async`](https://github.com/huggingface/diffu
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -305,7 +305,7 @@ Upstream example: [`examples/server`](https://github.com/huggingface/diffusers/t
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -318,7 +318,7 @@ Upstream example: [`examples/t2i_adapter`](https://github.com/huggingface/diffus
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -331,7 +331,7 @@ Upstream example: [`examples/text_to_image`](https://github.com/huggingface/diff
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -344,7 +344,7 @@ Upstream example: [`examples/textual_inversion`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -357,7 +357,7 @@ Upstream example: [`examples/unconditional_image_generation`](https://github.com
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -370,6 +370,6 @@ Upstream example: [`examples/vqgan`](https://github.com/huggingface/diffusers/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
