@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "diffusers through Jittor and jittor-compat",
+  "in_scope": [
+    "the pinned diffusers checkout (e84bda1c0005da3f48cc4c899635438cb0aa13c1)",
+    "diffusers is the substrate for image and video diffusion: schedulers, attention processors, VAEs and pipelines, which exercise nn modules, SDPA and mixed precision under the compat layer",
+    "the declared support boundary and validation state"
+  ],
+  "out_of_scope": [
+    "modifying the upstream checkout",
+    "device support claims without a recorded run",
+    "ROCm"
+  ]
+}

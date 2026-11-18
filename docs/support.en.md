@@ -1,0 +1,10 @@
+# Support
+
+The state is the declared support boundary, not what this checkout has run; every row's evidence is on the validation page.
+
+| id | task | state |
+| --- | --- | --- |
+| `unit-tests` | Host contracts (pin / documentation generation / packaging) | verified |
+| `schedulers` | Scheduler and pipeline math | unverified |
+| `attention-processors` | Attention processors and SDPA | unverified |
+| `vae` | VAE encode/decode | unverified |
