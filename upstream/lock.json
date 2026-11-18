@@ -5,5 +5,10 @@
   "version": "v0.43.0",
   "commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
   "snapshot": false,
-  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+  "examples": {
+    "examples/inference": "dir",
+    "examples/text_to_image": "dir",
+    "examples/dreambooth": "dir"
+  },
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
 }

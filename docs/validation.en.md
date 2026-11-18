@@ -10,7 +10,7 @@ Rendered from the same scope and evidence as the support table; every task has a
 
 ## Unit tests
 
-Recorded host: 8 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, example parsing and packaging only; no device acceptance.
+Recorded host: 7 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream example inventory and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
@@ -19,24 +19,13 @@ Recorded host: 8 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the
 | AMD / ROCm | Unverified |
 | Ascend | Unverified |
 
-<a id="schedulers"></a>
+<a id="inference"></a>
 
-## Scheduler and pipeline math
+## Inference pipelines (image-to-image, inpainting)
 
-Example: [`examples/schedulers.py`](../examples/schedulers.py)
+Upstream example: [`examples/inference`](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference)
 
-| Device | Result | Uncovered |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
-
-<a id="attention-processors"></a>
-
-## Attention processors and SDPA
-
-Example: [`examples/attention-processors.py`](../examples/attention-processors.py)
+Entry: `image_to_image.py`
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
@@ -45,11 +34,28 @@ Example: [`examples/attention-processors.py`](../examples/attention-processors.p
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
-<a id="vae"></a>
+<a id="text-to-image"></a>
 
-## VAE encode/decode
+## Text-to-image LoRA fine-tuning
 
-Example: [`examples/vae.py`](../examples/vae.py)
+Upstream example: [`examples/text_to_image`](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/text_to_image)
+
+Entry: `train_text_to_image_lora.py`
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="dreambooth"></a>
+
+## DreamBooth LoRA fine-tuning
+
+Upstream example: [`examples/dreambooth`](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/dreambooth)
+
+Entry: `train_dreambooth_lora.py`
 
 | Device | Result | Uncovered |
 | --- | --- | --- |

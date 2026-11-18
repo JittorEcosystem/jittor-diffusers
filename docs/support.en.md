@@ -7,6 +7,6 @@ Unit tests first, then the common core tasks. A state is the declared support bo
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [Unit tests](testing.md) | Verified | Unverified | Unverified | Unverified |
-| [Scheduler and pipeline math](../examples/schedulers.py) | Unverified | Unverified | Not applicable | Unverified |
-| [Attention processors and SDPA](../examples/attention-processors.py) | Unverified | Unverified | Not applicable | Unverified |
-| [VAE encode/decode](../examples/vae.py) | Unverified | Unverified | Not applicable | Unverified |
+| [Inference pipelines (image-to-image, inpainting)](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference) | Unverified | Unverified | Not applicable | Unverified |
+| [Text-to-image LoRA fine-tuning](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/text_to_image) | Unverified | Unverified | Not applicable | Unverified |
+| [DreamBooth LoRA fine-tuning](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/dreambooth) | Unverified | Unverified | Not applicable | Unverified |

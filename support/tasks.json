@@ -1,14 +1,14 @@
 {
-  "examples/schedulers.py": {
-    "zh": "调度器与 pipeline 数学路径",
-    "en": "Scheduler and pipeline math"
+  "examples/inference": {
+    "zh": "推理流水线（image-to-image / inpainting）",
+    "en": "Inference pipelines (image-to-image, inpainting)"
   },
-  "examples/attention-processors.py": {
-    "zh": "attention processor 与 SDPA",
-    "en": "Attention processors and SDPA"
+  "examples/text_to_image": {
+    "zh": "文生图 LoRA 微调",
+    "en": "Text-to-image LoRA fine-tuning"
   },
-  "examples/vae.py": {
-    "zh": "VAE 编码/解码",
-    "en": "VAE encode/decode"
+  "examples/dreambooth": {
+    "zh": "DreamBooth LoRA 微调",
+    "en": "DreamBooth LoRA fine-tuning"
   }
 }

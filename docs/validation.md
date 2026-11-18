@@ -10,7 +10,7 @@
 
 ## 单测
 
-已记录 host：8 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、示例解析与打包契约，不是设备验收。
+已记录 host：7 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游示例清单与打包契约，不是设备验收。
 
 | 设备 | 结果 |
 | --- | --- |
@@ -19,24 +19,13 @@
 | AMD / ROCm | 未验证 |
 | Ascend | 未验证 |
 
-<a id="schedulers"></a>
+<a id="inference"></a>
 
-## 调度器与 pipeline 数学路径
+## 推理流水线（image-to-image / inpainting）
 
-示例: [`examples/schedulers.py`](../examples/schedulers.py)
+上游示例: [`examples/inference`](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference)
 
-| 设备 | 结果 | 未覆盖范围 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
-
-<a id="attention-processors"></a>
-
-## attention processor 与 SDPA
-
-示例: [`examples/attention-processors.py`](../examples/attention-processors.py)
+入口: `image_to_image.py`
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
@@ -45,11 +34,28 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
-<a id="vae"></a>
+<a id="text-to-image"></a>
 
-## VAE 编码/解码
+## 文生图 LoRA 微调
 
-示例: [`examples/vae.py`](../examples/vae.py)
+上游示例: [`examples/text_to_image`](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/text_to_image)
+
+入口: `train_text_to_image_lora.py`
+
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="dreambooth"></a>
+
+## DreamBooth LoRA 微调
+
+上游示例: [`examples/dreambooth`](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/dreambooth)
+
+入口: `train_dreambooth_lora.py`
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
