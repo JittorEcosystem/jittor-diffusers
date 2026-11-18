@@ -1,14 +1,110 @@
 {
-  "examples/inference": {
-    "zh": "推理流水线（image-to-image / inpainting）",
-    "en": "Inference pipelines (image-to-image, inpainting)"
+  "examples/advanced_diffusion_training": {
+    "zh": "高级扩散训练",
+    "en": "Advanced diffusion training"
   },
-  "examples/text_to_image": {
-    "zh": "文生图 LoRA 微调",
-    "en": "Text-to-image LoRA fine-tuning"
+  "examples/amused": {
+    "zh": "Amused 模型训练",
+    "en": "Amused training"
+  },
+  "examples/cogvideo": {
+    "zh": "CogVideo 视频生成",
+    "en": "CogVideo"
+  },
+  "examples/cogview4-control": {
+    "zh": "CogView4 控制",
+    "en": "CogView4 control"
+  },
+  "examples/community": {
+    "zh": "社区示例",
+    "en": "Community examples"
+  },
+  "examples/consistency_distillation": {
+    "zh": "一致性蒸馏",
+    "en": "Consistency distillation"
+  },
+  "examples/controlnet": {
+    "zh": "ControlNet",
+    "en": "ControlNet"
+  },
+  "examples/cosmos": {
+    "zh": "Cosmos 视频生成",
+    "en": "Cosmos"
+  },
+  "examples/cosmos3": {
+    "zh": "Cosmos3 视频生成",
+    "en": "Cosmos3"
+  },
+  "examples/custom_diffusion": {
+    "zh": "自定义扩散",
+    "en": "Custom diffusion"
+  },
+  "examples/discrete_diffusion": {
+    "zh": "离散扩散",
+    "en": "Discrete diffusion"
   },
   "examples/dreambooth": {
-    "zh": "DreamBooth LoRA 微调",
-    "en": "DreamBooth LoRA fine-tuning"
+    "zh": "DreamBooth",
+    "en": "DreamBooth"
+  },
+  "examples/flux-control": {
+    "zh": "Flux 控制",
+    "en": "Flux control"
+  },
+  "examples/inference": {
+    "zh": "推理",
+    "en": "Inference"
+  },
+  "examples/instruct_pix2pix": {
+    "zh": "InstructPix2Pix",
+    "en": "InstructPix2Pix"
+  },
+  "examples/kandinsky2_2": {
+    "zh": "Kandinsky 2.2",
+    "en": "Kandinsky 2.2"
+  },
+  "examples/model_search": {
+    "zh": "模型搜索",
+    "en": "Model search"
+  },
+  "examples/profiling": {
+    "zh": "性能分析",
+    "en": "Profiling"
+  },
+  "examples/reinforcement_learning": {
+    "zh": "强化学习",
+    "en": "Reinforcement learning"
+  },
+  "examples/research_projects": {
+    "zh": "研究项目",
+    "en": "Research projects"
+  },
+  "examples/server-async": {
+    "zh": "异步服务端",
+    "en": "Async server"
+  },
+  "examples/server": {
+    "zh": "服务端",
+    "en": "Server"
+  },
+  "examples/t2i_adapter": {
+    "zh": "T2I-Adapter",
+    "en": "T2I-Adapter"
+  },
+  "examples/text_to_image": {
+    "zh": "文生图",
+    "en": "Text-to-image"
+  },
+  "examples/textual_inversion": {
+    "zh": "文本反演",
+    "en": "Textual inversion"
+  },
+  "examples/unconditional_image_generation": {
+    "zh": "无条件图像生成",
+    "en": "Unconditional image generation"
+  },
+  "examples/vqgan": {
+    "zh": "VQGAN",
+    "en": "VQGAN"
   }
 }
