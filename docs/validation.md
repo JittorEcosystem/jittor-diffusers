@@ -21,8 +21,7 @@
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 38、通过 38、失败 0、跳过 0；硬件 Ascend 910B3；commit `e84bda1c0005`
-  运行时：`2.0.2 wheel + 0bb6cca463 + bb75d85f61`（固定的 2.0.2 构建加上所列提交的兼容修复）
+- `smoke`：采集 38、通过 38、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `e84bda1c0005`
 
 <a id="advanced-diffusion-training"></a>
 
