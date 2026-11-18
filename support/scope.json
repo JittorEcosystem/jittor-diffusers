@@ -26,7 +26,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -53,7 +57,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -80,7 +88,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -107,7 +119,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -134,7 +150,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -161,7 +181,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -188,7 +212,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -215,7 +243,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -242,7 +274,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -269,7 +305,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -296,7 +336,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -323,7 +367,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -350,7 +398,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -377,7 +429,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -404,7 +460,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -431,7 +491,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -458,7 +522,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -485,7 +553,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -512,7 +584,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -539,7 +615,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -566,7 +646,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -593,7 +677,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -620,7 +708,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -647,7 +739,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -674,7 +770,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -701,7 +801,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -728,7 +832,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。",
+            "en": "Measured on an RTX 4090: the official examples/text_to_image script fails at from transformers import CLIPTextModel; the underlying cause is transformers -> torchao -> from torch.sparse._triton_ops_meta import get_meta, minimize, update raising ModuleNotFoundError. The example can proceed once the compat module exists. Tracked in Jittor/jittor#18193."
+          }
         },
         "rocm": {
           "status": "not_applicable",

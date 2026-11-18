@@ -33,7 +33,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -46,7 +46,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -59,7 +59,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -72,7 +72,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -85,7 +85,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -98,7 +98,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -111,7 +111,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -124,7 +124,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -137,7 +137,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -150,7 +150,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -163,7 +163,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -176,7 +176,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -189,7 +189,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -202,7 +202,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -215,7 +215,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -228,7 +228,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -241,7 +241,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -254,7 +254,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -267,7 +267,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -280,7 +280,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -293,7 +293,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -306,7 +306,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -319,7 +319,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -332,7 +332,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -345,7 +345,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -358,7 +358,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -371,6 +371,6 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方 examples/text_to_image 示例在 from transformers import CLIPTextModel 处失败，根因是 transformers → torchao → from torch.sparse._triton_ops_meta import get_meta, minimize, update 的 ModuleNotFoundError；补齐该 compat 模块后可继续该示例。缺口见 Jittor/jittor#18193。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
