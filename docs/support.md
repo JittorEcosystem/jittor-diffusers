@@ -2,11 +2,11 @@
 
 [中文](support.md) · [English](support.en.md)
 
-单测优先；其余按常用核心任务排序。状态是声明的支持边界，只有在绑定当前 pin 的真实执行记录之后才会变成已验证。
+单测优先；其余按常用核心任务排序。状态只有在绑定当前 pin 的真实执行记录之后才会升级。
 
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [单测](testing.md) | 已验证 | 未验证 | 未验证 | 未验证 |
+| [单测](testing.md) | 未验证 | 未验证 | 未验证 | 未验证 |
 | [高级扩散训练](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/advanced_diffusion_training) | 未验证 | 未验证 | 不适用 | 未验证 |
 | [Amused 模型训练](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | 未验证 | 未验证 | 不适用 | 未验证 |
 | [CogVideo 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 未验证 | 未验证 | 不适用 | 未验证 |
