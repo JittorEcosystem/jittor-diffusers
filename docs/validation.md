@@ -36,7 +36,7 @@
 
 证据：`support/results.json` 的 `advanced-diffusion-training:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="amused"></a>
 
@@ -49,7 +49,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="cogvideo"></a>
 
@@ -62,7 +62,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="cogview4-control"></a>
 
@@ -75,7 +75,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="community"></a>
 
@@ -88,7 +88,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="consistency-distillation"></a>
 
@@ -101,7 +101,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="controlnet"></a>
 
@@ -116,7 +116,7 @@
 
 证据：`support/results.json` 的 `controlnet:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="cosmos"></a>
 
@@ -129,7 +129,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="cosmos3"></a>
 
@@ -142,7 +142,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="custom-diffusion"></a>
 
@@ -157,7 +157,7 @@
 
 证据：`support/results.json` 的 `custom-diffusion:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="discrete-diffusion"></a>
 
@@ -170,7 +170,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="dreambooth"></a>
 
@@ -187,7 +187,9 @@
 
 证据：`support/results.json` 的 `dreambooth:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official dreambooth example: two training steps then a full pipeline save on tiny-sd |
+
+证据：`support/results.json` 的 `example:dreambooth:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="flux-control"></a>
 
@@ -200,7 +202,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="inference"></a>
 
@@ -215,7 +217,9 @@
 
 证据：`support/results.json` 的 `inference:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official examples/inference scripts (deprecated import-only stubs for StableDiffusionImg2ImgPipeline and StableDiffusionInpaintPipeline) both execute with exit 0 |
+
+证据：`support/results.json` 的 `example:inference:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="instruct-pix2pix"></a>
 
@@ -228,7 +232,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="kandinsky2-2"></a>
 
@@ -241,7 +245,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="model-search"></a>
 
@@ -254,7 +258,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="profiling"></a>
 
@@ -267,7 +271,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="reinforcement-learning"></a>
 
@@ -280,7 +284,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="research-projects"></a>
 
@@ -293,7 +297,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="server-async"></a>
 
@@ -306,7 +310,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="server"></a>
 
@@ -319,7 +323,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="t2i-adapter"></a>
 
@@ -334,7 +338,7 @@
 
 证据：`support/results.json` 的 `t2i-adapter:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="text-to-image"></a>
 
@@ -351,7 +355,9 @@
 
 证据：`support/results.json` 的 `text-to-image:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official text_to_image example: two steps on an imagefolder with captions, model saved |
+
+证据：`support/results.json` 的 `example:text-to-image:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="textual-inversion"></a>
 
@@ -368,7 +374,9 @@
 
 证据：`support/results.json` 的 `textual-inversion:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official textual_inversion example: two steps, learned embeddings saved |
+
+证据：`support/results.json` 的 `example:textual-inversion:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="unconditional-image-generation"></a>
 
@@ -381,7 +389,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
 <a id="vqgan"></a>
 
@@ -394,4 +402,4 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
