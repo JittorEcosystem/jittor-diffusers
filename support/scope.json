@@ -370,11 +370,10 @@
           "scope": "official suite examples/dreambooth/train_dreambooth.py"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。",
-            "en": "Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run."
-          }
+          "status": "bounded_pass",
+          "run_id": "dreambooth:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite examples/dreambooth/train_dreambooth.py"
         },
         "rocm": {
           "status": "not_applicable",
