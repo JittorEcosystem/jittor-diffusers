@@ -519,8 +519,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "Jittor `0ab80932e` 加兼容候选修复后，官方 InstructPix2Pix 以 tiny SD 和原小型图像编辑数据在 RTX 4090 上完成 6 步并保存管线。最终权重均为有限值，检查点 3 至 6 有 304 个 UNet 张量更新，最终 loss 0.928，后端回退 0 次。固定 Jittor 版本仍需复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official InstructPix2Pix script completed six steps and saved the pipeline on an RTX 4090 using tiny SD and the same small image-editing dataset. The final model tensors were finite, 304 UNet tensors changed between checkpoints 3 and 6, and final reported loss was 0.928, with zero backend fallback. The pinned Jittor version still needs validation."
           }
         },
         "rocm": {
