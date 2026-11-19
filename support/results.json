@@ -187,6 +187,97 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes, SD1.5 weights, fp16, gradient checkpointing and a 64G Slurm memory reservation"
+    },
+    "text-to-image:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3",
+        "huggingface_hub": "1.33.0"
+      },
+      "recorded_at": "2026-11-19T07:04:38.006494+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes, SD1.5 weights, fp16, gradient checkpointing and a 64G Slurm memory reservation",
+      "suite": "examples/text_to_image/train_text_to_image.py",
+      "suites": {
+        "examples/text_to_image/train_text_to_image.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "--pretrained_model_name_or_path=/home/yizhang/.cache/huggingface/hub/models--stable-diffusion-v1-5--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+        "--train_data_dir=/tmp/eco-diff/t2isd",
+        "--caption_column=text",
+        "--resolution=128",
+        "--random_flip",
+        "--train_batch_size=1",
+        "--max_train_steps=2",
+        "--learning_rate=1e-4",
+        "--output_dir=/tmp/eco-diff/t2isd-out",
+        "--gradient_accumulation_steps=1",
+        "--checkpointing_steps=1000",
+        "--mixed_precision=fp16",
+        "--gradient_checkpointing"
+      ],
+      "nodes": [
+        "examples/text_to_image/train_text_to_image.py::run"
+      ],
+      "exit_code": 0
+    },
+    "textual-inversion:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3",
+        "huggingface_hub": "1.33.0"
+      },
+      "recorded_at": "2026-11-19T07:04:38.006494+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes, SD1.5 weights, fp16, gradient checkpointing and a 64G Slurm memory reservation",
+      "suite": "examples/textual_inversion/textual_inversion.py",
+      "suites": {
+        "examples/textual_inversion/textual_inversion.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "--pretrained_model_name_or_path=/home/yizhang/.cache/huggingface/hub/models--stable-diffusion-v1-5--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+        "--train_data_dir=/tmp/eco-diff/tisd",
+        "--placeholder_token=<cat>",
+        "--initializer_token=a",
+        "--resolution=128",
+        "--train_batch_size=1",
+        "--max_train_steps=2",
+        "--learning_rate=5e-4",
+        "--output_dir=/tmp/eco-diff/tisd-out",
+        "--mixed_precision=fp16",
+        "--repeats=1",
+        "--gradient_checkpointing"
+      ],
+      "nodes": [
+        "examples/textual_inversion/textual_inversion.py::run"
+      ],
+      "exit_code": 0
     }
   },
   "suites": {
