@@ -324,6 +324,167 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes, SD1.5 weights, fp16, gradient checkpointing and a 64G Slurm memory reservation"
+    },
+    "inference:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/inference",
+      "suites": {
+        "image_to_image.py": [],
+        "inpainting.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/inference/image_to_image.py && python examples/inference/inpainting.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "image_to_image.py::import",
+        "inpainting.py::import"
+      ],
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3"
+      },
+      "recorded_at": "2026-11-19T13:28:57.494165+00:00",
+      "collected": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "both official scripts are deprecation shims: they import StableDiffusionImg2ImgPipeline / StableDiffusionInpaintPipeline from diffusers and exit 0; measured on an RTX 4090"
+    },
+    "controlnet:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3"
+      },
+      "recorded_at": "2026-11-19T13:45:53.006747+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "examples/controlnet/train_controlnet.py",
+      "suites": {
+        "train_controlnet.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/controlnet/train_controlnet.py",
+        "--pretrained_model_name_or_path=hf-internal-testing/tiny-stable-diffusion-torch",
+        "--controlnet_model_name_or_path=hf-internal-testing/tiny-controlnet",
+        "--dataset_name=hf-internal-testing/fill10",
+        "--resolution=64",
+        "--train_batch_size=1",
+        "--gradient_accumulation_steps=1",
+        "--max_train_steps=6",
+        "--checkpointing_steps=3",
+        "--output_dir=/tmp/eco-ctrl"
+      ],
+      "nodes": [
+        "train_controlnet.py::train"
+      ],
+      "collected": 1,
+      "passed": 1,
+      "compat_note": "official ControlNet training runs 6 optimization steps (loss 1.1) and saves checkpoint-6 with a tiny SD substitute on an RTX 4090"
+    },
+    "advanced-diffusion-training:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3"
+      },
+      "recorded_at": "2026-11-19T13:45:53.006747+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "examples/advanced_diffusion_training/train_dreambooth_lora_sd15_advanced.py",
+      "suites": {
+        "train_dreambooth_lora_sd15_advanced.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/advanced_diffusion_training/train_dreambooth_lora_sd15_advanced.py",
+        "--pretrained_model_name_or_path=hf-internal-testing/tiny-stable-diffusion-torch",
+        "--instance_data_dir=docs/source/en/imgs",
+        "--instance_prompt=a photo of a cat",
+        "--resolution=64",
+        "--train_batch_size=1",
+        "--gradient_accumulation_steps=1",
+        "--max_train_steps=2",
+        "--learning_rate=1e-4",
+        "--rank=4",
+        "--output_dir=/tmp/eco-dbadv"
+      ],
+      "nodes": [
+        "train_dreambooth_lora_sd15_advanced.py::train"
+      ],
+      "collected": 1,
+      "passed": 1,
+      "compat_note": "official advanced DreamBooth LoRA (SD1.5) tutorial runs 2 optimization steps (loss 1.09 -> 1.08) with a tiny SD substitute on an RTX 4090"
+    },
+    "t2i-adapter:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3"
+      },
+      "recorded_at": "2026-11-19T13:45:53.006747+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "examples/t2i_adapter/train_t2i_adapter_sdxl.py",
+      "suites": {
+        "train_t2i_adapter_sdxl.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/t2i_adapter/train_t2i_adapter_sdxl.py",
+        "--pretrained_model_name_or_path=hf-internal-testing/tiny-stable-diffusion-xl-pipe",
+        "--adapter_model_name_or_path=hf-internal-testing/tiny-adapter",
+        "--dataset_name=hf-internal-testing/fill10",
+        "--resolution=64",
+        "--train_batch_size=1",
+        "--max_train_steps=9",
+        "--checkpointing_steps=3",
+        "--output_dir=/tmp/eco-t2i"
+      ],
+      "nodes": [
+        "train_t2i_adapter_sdxl.py::train"
+      ],
+      "collected": 1,
+      "passed": 1,
+      "compat_note": "official T2I-Adapter (SDXL) training runs 9 optimization steps (loss 1.12) and saves checkpoint-9 with tiny SDXL/adapter substitutes on an RTX 4090"
     }
   },
   "suites": {
