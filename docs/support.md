@@ -31,6 +31,6 @@
 | [服务端](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [T2I-Adapter](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/t2i_adapter) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [文生图](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/text_to_image) | 已验证 | 阻塞 | 不适用 | 未验证 |
-| [文本反演](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/textual_inversion) | 未验证 | 阻塞 | 不适用 | 未验证 |
+| [文本反演](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/textual_inversion) | 已验证 | 阻塞 | 不适用 | 未验证 |
 | [无条件图像生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/unconditional_image_generation) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [VQGAN](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/vqgan) | 未验证 | 阻塞 | 不适用 | 未验证 |
