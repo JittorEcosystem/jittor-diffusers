@@ -364,7 +364,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "dreambooth:cpu",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite examples/dreambooth/train_dreambooth.py"
         },
         "cuda": {
           "status": "blocked",
