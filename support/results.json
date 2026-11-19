@@ -5,7 +5,54 @@
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
-  "official_runs": {},
+  "official_runs": {
+    "text-to-image:cpu": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/text_to_image/train_text_to_image.py",
+      "suites": {
+        "examples/text_to_image/train_text_to_image.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diff-only/bin/python",
+        "examples/text_to_image/train_text_to_image.py",
+        "--pretrained_model_name_or_path=hf-internal-testing/tiny-stable-diffusion-torch",
+        "--train_data_dir=/tmp/eco-diff/train",
+        "--caption_column=text",
+        "--resolution=64",
+        "--random_flip",
+        "--train_batch_size=1",
+        "--max_train_steps=2",
+        "--learning_rate=1e-4",
+        "--output_dir=/tmp/eco-diff/t2i-out",
+        "--gradient_accumulation_steps=1",
+        "--checkpointing_steps=1000",
+        "--mixed_precision=no"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "examples/text_to_image/train_text_to_image.py::run"
+      ],
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3",
+        "huggingface_hub": "1.33.0"
+      },
+      "recorded_at": "2026-11-19T01:18:39.253231+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes applied; the pinned compat still lacks them"
+    }
+  },
   "suites": {
     "smoke:ascend": {
       "schema_version": 1,

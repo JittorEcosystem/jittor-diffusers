@@ -736,7 +736,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "text-to-image:cpu",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite examples/text_to_image/train_text_to_image.py"
         },
         "cuda": {
           "status": "blocked",
