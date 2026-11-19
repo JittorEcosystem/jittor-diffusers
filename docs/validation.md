@@ -84,7 +84,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
+| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 加兼容候选修复后，ComposableStableDiffusionPipeline 使用 tiny SD 权重在 RTX 4090 生成并保存一张 64×64 PNG。UNet、VAE 和文本编码器均在 CUDA，回退 0 次。固定 Jittor 版本仍需复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -162,7 +162,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
+| NVIDIA / CUDA | 未验证 | 最新框架候选在 RTX 4090 完成 LLaDA2 脚本并保存 BF16 模型。核对最终权重发现，289 个未调整形状的张量与初始权重相同，调整形状后的词嵌入采样值量级异常。训练更新仍需验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 

@@ -168,8 +168,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "Jittor `0ab80932e` 加兼容候选修复后，ComposableStableDiffusionPipeline 使用 tiny SD 权重在 RTX 4090 生成并保存一张 64×64 PNG。UNet、VAE 和文本编码器均在 CUDA，回退 0 次。固定 Jittor 版本仍需复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the ComposableStableDiffusionPipeline produced a verified 64×64 PNG on an RTX 4090 using the tiny SD weights. UNet, VAE, and the text encoder were on CUDA, with zero backend fallback. The pinned Jittor version still needs a rerun."
           }
         },
         "rocm": {
@@ -378,8 +378,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "最新框架候选在 RTX 4090 完成 LLaDA2 脚本并保存 BF16 模型。核对最终权重发现，289 个未调整形状的张量与初始权重相同，调整形状后的词嵌入采样值量级异常。训练更新仍需验证。",
+            "en": "The current framework candidate completed the LLaDA2 script on an RTX 4090 and saved the BF16 model. The final audit found 289 unresized tensors unchanged and unexpectedly small sampled values in the resized embedding. Training updates still need validation."
           }
         },
         "rocm": {

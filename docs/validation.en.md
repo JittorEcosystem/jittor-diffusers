@@ -84,7 +84,7 @@ Upstream example: [`examples/community`](https://github.com/huggingface/diffuser
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e` and compatibility candidates, the ComposableStableDiffusionPipeline produced a verified 64×64 PNG on an RTX 4090 using the tiny SD weights. UNet, VAE, and the text encoder were on CUDA, with zero backend fallback. The pinned Jittor version still needs a rerun. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
@@ -162,7 +162,7 @@ Upstream example: [`examples/discrete_diffusion`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | The current framework candidate completed the LLaDA2 script on an RTX 4090 and saved the BF16 model. The final audit found 289 unresized tensors unchanged and unexpectedly small sampled values in the resized embedding. Training updates still need validation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
