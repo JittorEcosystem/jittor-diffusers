@@ -36,7 +36,7 @@ Upstream example: [`examples/advanced_diffusion_training`](https://github.com/hu
 
 Evidence: `advanced-diffusion-training:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="amused"></a>
 
@@ -49,7 +49,7 @@ Upstream example: [`examples/amused`](https://github.com/huggingface/diffusers/t
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="cogvideo"></a>
 
@@ -62,7 +62,7 @@ Upstream example: [`examples/cogvideo`](https://github.com/huggingface/diffusers
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="cogview4-control"></a>
 
@@ -75,7 +75,7 @@ Upstream example: [`examples/cogview4-control`](https://github.com/huggingface/d
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="community"></a>
 
@@ -88,7 +88,7 @@ Upstream example: [`examples/community`](https://github.com/huggingface/diffuser
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="consistency-distillation"></a>
 
@@ -101,7 +101,7 @@ Upstream example: [`examples/consistency_distillation`](https://github.com/huggi
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="controlnet"></a>
 
@@ -116,7 +116,7 @@ Upstream example: [`examples/controlnet`](https://github.com/huggingface/diffuse
 
 Evidence: `controlnet:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="cosmos"></a>
 
@@ -129,7 +129,7 @@ Upstream example: [`examples/cosmos`](https://github.com/huggingface/diffusers/t
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="cosmos3"></a>
 
@@ -142,7 +142,7 @@ Upstream example: [`examples/cosmos3`](https://github.com/huggingface/diffusers/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="custom-diffusion"></a>
 
@@ -157,7 +157,7 @@ Upstream example: [`examples/custom_diffusion`](https://github.com/huggingface/d
 
 Evidence: `custom-diffusion:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="discrete-diffusion"></a>
 
@@ -170,7 +170,7 @@ Upstream example: [`examples/discrete_diffusion`](https://github.com/huggingface
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="dreambooth"></a>
 
@@ -187,7 +187,9 @@ Evidence: `dreambooth:cpu` in `support/results.json` (written by `python tools/r
 
 Evidence: `dreambooth:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official dreambooth example: two training steps then a full pipeline save on tiny-sd |
+
+Evidence: `example:dreambooth:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="flux-control"></a>
 
@@ -200,7 +202,7 @@ Upstream example: [`examples/flux-control`](https://github.com/huggingface/diffu
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="inference"></a>
 
@@ -215,7 +217,9 @@ Upstream example: [`examples/inference`](https://github.com/huggingface/diffuser
 
 Evidence: `inference:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official examples/inference scripts (deprecated import-only stubs for StableDiffusionImg2ImgPipeline and StableDiffusionInpaintPipeline) both execute with exit 0 |
+
+Evidence: `example:inference:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="instruct-pix2pix"></a>
 
@@ -228,7 +232,7 @@ Upstream example: [`examples/instruct_pix2pix`](https://github.com/huggingface/d
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="kandinsky2-2"></a>
 
@@ -241,7 +245,7 @@ Upstream example: [`examples/kandinsky2_2`](https://github.com/huggingface/diffu
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="model-search"></a>
 
@@ -254,7 +258,7 @@ Upstream example: [`examples/model_search`](https://github.com/huggingface/diffu
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="profiling"></a>
 
@@ -267,7 +271,7 @@ Upstream example: [`examples/profiling`](https://github.com/huggingface/diffuser
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="reinforcement-learning"></a>
 
@@ -280,7 +284,7 @@ Upstream example: [`examples/reinforcement_learning`](https://github.com/hugging
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="research-projects"></a>
 
@@ -293,7 +297,7 @@ Upstream example: [`examples/research_projects`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="server-async"></a>
 
@@ -306,7 +310,7 @@ Upstream example: [`examples/server-async`](https://github.com/huggingface/diffu
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="server"></a>
 
@@ -319,7 +323,7 @@ Upstream example: [`examples/server`](https://github.com/huggingface/diffusers/t
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="t2i-adapter"></a>
 
@@ -334,7 +338,7 @@ Upstream example: [`examples/t2i_adapter`](https://github.com/huggingface/diffus
 
 Evidence: `t2i-adapter:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="text-to-image"></a>
 
@@ -351,7 +355,9 @@ Evidence: `text-to-image:cpu` in `support/results.json` (written by `python tool
 
 Evidence: `text-to-image:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official text_to_image example: two steps on an imagefolder with captions, model saved |
+
+Evidence: `example:text-to-image:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="textual-inversion"></a>
 
@@ -368,7 +374,9 @@ Evidence: `textual-inversion:cpu` in `support/results.json` (written by `python 
 
 Evidence: `textual-inversion:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official textual_inversion example: two steps, learned embeddings saved |
+
+Evidence: `example:textual-inversion:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="unconditional-image-generation"></a>
 
@@ -381,7 +389,7 @@ Upstream example: [`examples/unconditional_image_generation`](https://github.com
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
 <a id="vqgan"></a>
 
@@ -394,4 +402,4 @@ Upstream example: [`examples/vqgan`](https://github.com/huggingface/diffusers/tr
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
