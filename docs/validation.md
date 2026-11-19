@@ -32,7 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
+| NVIDIA / CUDA | 未验证 | 在 Jittor `0ab80932e` 和兼容候选修复下，官方 高级 SD1.5 LoRA 在 RTX 4090 使用 tiny SD 与上游自带图像样本，完成 2 步并保存权重。保存的张量均为有限值，48 个零初始化 LoRA 输出投影发生更新，最终报告的 loss 为 1.07，后端回退 0 次。固定 Jittor 版本仍待复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -97,7 +97,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
+| NVIDIA / CUDA | 未验证 | 在 Jittor `0ab80932e` 和兼容候选修复下，官方 SDXL LCM 蒸馏 在 RTX 4090 使用 tiny SDXL 教师和原缓存图文数据，完成 2 步并保存权重。保存的张量均为有限值，177 个零初始化 LoRA 输出投影发生更新，最终报告的 loss 为 0.00128，后端回退 0 次。固定 Jittor 版本仍待复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -110,7 +110,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
+| NVIDIA / CUDA | 未验证 | 在 Jittor `0ab80932e` 和兼容候选修复下，官方 ControlNet 在 RTX 4090 使用 tiny SD、tiny ControlNet 和 fill10，完成 6 步并保存权重。保存的张量均为有限值，相比第 3 步检查点有 170 个张量更新，最终报告的 loss 为 1.03，后端回退 0 次。固定 Jittor 版本仍待复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -324,7 +324,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
+| NVIDIA / CUDA | 未验证 | 在 Jittor `0ab80932e` 和兼容候选修复下，官方 SDXL T2I-Adapter 在 RTX 4090 使用 tiny SDXL、tiny Adapter 和 fill10，完成 9 步并保存权重。保存的张量均为有限值，相比第 3 步检查点有 20 个张量更新，最终报告的 loss 为 1.14，后端回退 0 次。固定 Jittor 版本仍待复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 

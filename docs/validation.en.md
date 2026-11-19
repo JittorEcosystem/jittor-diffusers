@@ -32,7 +32,7 @@ Upstream example: [`examples/advanced_diffusion_training`](https://github.com/hu
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e` and compatibility candidates, the official advanced SD1.5 LoRA workflow completed 2 steps and saved weights on an RTX 4090 using tiny SD and the images supplied by upstream. Saved tensors were finite, 48 zero-initialized LoRA output projections changed, and the final reported loss was 1.07, with zero backend fallback. The pinned Jittor version still needs validation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
@@ -97,7 +97,7 @@ Upstream example: [`examples/consistency_distillation`](https://github.com/huggi
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e` and compatibility candidates, the official SDXL LCM distillation workflow completed 2 steps and saved weights on an RTX 4090 using the tiny SDXL teacher and the original cached image-text data. Saved tensors were finite, 177 zero-initialized LoRA output projections changed, and the final reported loss was 0.00128, with zero backend fallback. The pinned Jittor version still needs validation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
@@ -110,7 +110,7 @@ Upstream example: [`examples/controlnet`](https://github.com/huggingface/diffuse
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e` and compatibility candidates, the official ControlNet workflow completed 6 steps and saved weights on an RTX 4090 using tiny SD, tiny ControlNet, and fill10. Saved tensors were finite, 170 tensors changed from checkpoint 3, and the final reported loss was 1.03, with zero backend fallback. The pinned Jittor version still needs validation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
@@ -324,7 +324,7 @@ Upstream example: [`examples/t2i_adapter`](https://github.com/huggingface/diffus
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e` and compatibility candidates, the official SDXL T2I-Adapter workflow completed 9 steps and saved weights on an RTX 4090 using tiny SDXL, tiny Adapter, and fill10. Saved tensors were finite, 20 tensors changed from checkpoint 3, and the final reported loss was 1.14, with zero backend fallback. The pinned Jittor version still needs validation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 

@@ -28,8 +28,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 高级 SD1.5 LoRA 在 RTX 4090 使用 tiny SD 与上游自带图像样本，完成 2 步并保存权重。保存的张量均为有限值，48 个零初始化 LoRA 输出投影发生更新，最终报告的 loss 为 1.07，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official advanced SD1.5 LoRA workflow completed 2 steps and saved weights on an RTX 4090 using tiny SD and the images supplied by upstream. Saved tensors were finite, 48 zero-initialized LoRA output projections changed, and the final reported loss was 1.07, with zero backend fallback. The pinned Jittor version still needs validation."
           }
         },
         "rocm": {
@@ -203,8 +203,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 SDXL LCM 蒸馏 在 RTX 4090 使用 tiny SDXL 教师和原缓存图文数据，完成 2 步并保存权重。保存的张量均为有限值，177 个零初始化 LoRA 输出投影发生更新，最终报告的 loss 为 0.00128，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official SDXL LCM distillation workflow completed 2 steps and saved weights on an RTX 4090 using the tiny SDXL teacher and the original cached image-text data. Saved tensors were finite, 177 zero-initialized LoRA output projections changed, and the final reported loss was 0.00128, with zero backend fallback. The pinned Jittor version still needs validation."
           }
         },
         "rocm": {
@@ -238,8 +238,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 ControlNet 在 RTX 4090 使用 tiny SD、tiny ControlNet 和 fill10，完成 6 步并保存权重。保存的张量均为有限值，相比第 3 步检查点有 170 个张量更新，最终报告的 loss 为 1.03，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official ControlNet workflow completed 6 steps and saved weights on an RTX 4090 using tiny SD, tiny ControlNet, and fill10. Saved tensors were finite, 170 tensors changed from checkpoint 3, and the final reported loss was 1.03, with zero backend fallback. The pinned Jittor version still needs validation."
           }
         },
         "rocm": {
@@ -799,8 +799,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 SDXL T2I-Adapter 在 RTX 4090 使用 tiny SDXL、tiny Adapter 和 fill10，完成 9 步并保存权重。保存的张量均为有限值，相比第 3 步检查点有 20 个张量更新，最终报告的 loss 为 1.14，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official SDXL T2I-Adapter workflow completed 9 steps and saved weights on an RTX 4090 using tiny SDXL, tiny Adapter, and fill10. Saved tensors were finite, 20 tensors changed from checkpoint 3, and the final reported loss was 1.14, with zero backend fallback. The pinned Jittor version still needs validation."
           }
         },
         "rocm": {
