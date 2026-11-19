@@ -45,7 +45,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 RTX 4090 复跑进入 VQModel 权重加载。遍历子模块时收到了 None，训练尚未启动。 |
+| NVIDIA / CUDA | 阻塞 | 固定版本的 RTX 4090 复跑进入 VQModel 权重加载。遍历子模块时收到了 None，训练尚未启动。 在 `0ab80932e` 加候选修复后已进入训练。原始 UVit checkpoint 包装器拒绝 encoder_hidden_states 关键字，在原生 PyTorch 复现，保留重算的修复已排队。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -205,7 +205,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 复跑图生图和修补的当前管线路径时，兼容层缺少 torch.nn.parameter.is_lazy，管线初始化失败。 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 复跑图生图和修补的当前管线路径时，兼容层缺少 torch.nn.parameter.is_lazy，管线初始化失败。 在 `0ab80932e` 加候选修复后，两条当前管线分别生成了一张 64×64 图像，RTX 4090 实测回退次数为 0。固定 Jittor 版本仍需复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official examples/inference scripts (deprecated import-only stubs for StableDiffusionImg2ImgPipeline and StableDiffusionInpaintPipeline) both execute with exit 0 |
 

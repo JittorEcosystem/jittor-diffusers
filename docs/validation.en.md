@@ -45,7 +45,7 @@ Upstream example: [`examples/amused`](https://github.com/huggingface/diffusers/t
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The pinned RTX 4090 rerun reached VQModel checkpoint loading. Module traversal returned a None entry before training could begin. |
+| NVIDIA / CUDA | Blocked | The pinned RTX 4090 rerun reached VQModel checkpoint loading. Module traversal returned a None entry before training could begin. With the compatibility candidates on `0ab80932e`, training starts and stops at encoder_hidden_states in the original UVit checkpoint wrapper. Native PyTorch reproduces the keyword error. A checkpoint-preserving repair is queued. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
@@ -205,7 +205,7 @@ Upstream example: [`examples/inference`](https://github.com/huggingface/diffuser
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The current image-to-image and inpainting pipelines stopped during initialization on the RTX 4090 because the compatibility frontend lacks torch.nn.parameter.is_lazy. |
+| NVIDIA / CUDA | Blocked | The current image-to-image and inpainting pipelines stopped during initialization on the RTX 4090 because the compatibility frontend lacks torch.nn.parameter.is_lazy. With the compatibility candidates on `0ab80932e`, the current image-to-image and inpainting pipelines each generated one 64×64 image on an RTX 4090 with zero backend fallback. The pinned Jittor configuration still requires verification. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official examples/inference scripts (deprecated import-only stubs for StableDiffusionImg2ImgPipeline and StableDiffusionInpaintPipeline) both execute with exit 0 |
 

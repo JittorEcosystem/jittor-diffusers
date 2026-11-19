@@ -63,8 +63,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 RTX 4090 复跑进入 VQModel 权重加载。遍历子模块时收到了 None，训练尚未启动。",
-            "en": "The pinned RTX 4090 rerun reached VQModel checkpoint loading. Module traversal returned a None entry before training could begin."
+            "zh": "固定版本的 RTX 4090 复跑进入 VQModel 权重加载。遍历子模块时收到了 None，训练尚未启动。 在 `0ab80932e` 加候选修复后已进入训练。原始 UVit checkpoint 包装器拒绝 encoder_hidden_states 关键字，在原生 PyTorch 复现，保留重算的修复已排队。",
+            "en": "The pinned RTX 4090 rerun reached VQModel checkpoint loading. Module traversal returned a None entry before training could begin. With the compatibility candidates on `0ab80932e`, training starts and stops at encoder_hidden_states in the original UVit checkpoint wrapper. Native PyTorch reproduces the keyword error. A checkpoint-preserving repair is queued."
           }
         },
         "rocm": {
@@ -485,8 +485,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 复跑图生图和修补的当前管线路径时，兼容层缺少 torch.nn.parameter.is_lazy，管线初始化失败。",
-            "en": "The current image-to-image and inpainting pipelines stopped during initialization on the RTX 4090 because the compatibility frontend lacks torch.nn.parameter.is_lazy."
+            "zh": "RTX 4090 复跑图生图和修补的当前管线路径时，兼容层缺少 torch.nn.parameter.is_lazy，管线初始化失败。 在 `0ab80932e` 加候选修复后，两条当前管线分别生成了一张 64×64 图像，RTX 4090 实测回退次数为 0。固定 Jittor 版本仍需复验。",
+            "en": "The current image-to-image and inpainting pipelines stopped during initialization on the RTX 4090 because the compatibility frontend lacks torch.nn.parameter.is_lazy. With the compatibility candidates on `0ab80932e`, the current image-to-image and inpainting pipelines each generated one 64×64 image on an RTX 4090 with zero backend fallback. The pinned Jittor configuration still requires verification."
           }
         },
         "rocm": {
