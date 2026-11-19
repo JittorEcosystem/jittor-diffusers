@@ -17,7 +17,7 @@
 | [Cosmos 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [Cosmos3 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [自定义扩散](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/custom_diffusion) | 未验证 | 已验证 | 不适用 | 阻塞 |
-| [离散扩散](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/discrete_diffusion) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [离散扩散](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/discrete_diffusion) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [DreamBooth](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/dreambooth) | 已验证 | 已验证 | 不适用 | 已验证 |
 | [Flux 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [推理](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference) | 未验证 | 已验证 | 不适用 | 已验证 |
