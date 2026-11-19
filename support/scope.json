@@ -63,8 +63,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 RTX 4090 复跑进入 VQModel 权重加载。遍历子模块时收到了 None，训练尚未启动。 在 `0ab80932e` 加候选修复后已进入训练。原始 UVit checkpoint 包装器拒绝 encoder_hidden_states 关键字，在原生 PyTorch 复现，保留重算的修复已排队。",
-            "en": "The pinned RTX 4090 rerun reached VQModel checkpoint loading. Module traversal returned a None entry before training could begin. With the compatibility candidates on `0ab80932e`, training starts and stops at encoder_hidden_states in the original UVit checkpoint wrapper. Native PyTorch reproduces the keyword error. A checkpoint-preserving repair is queued."
+            "zh": "固定 Jittor 版本的 RTX 4090 复跑在 VQModel 权重加载时收到了空子模块。在 Jittor `0ab80932e` 加兼容候选修复并修正 UVit checkpoint 关键字传递后，aMUSEd-256 保留梯度重算，完成两次 FP16 LoRA 训练迭代并保存 checkpoint-2。FP16 梯度缩放器跳过一次更新，CUDA 优化器状态确认一次实际更新。保存的 LoRA 权重和优化器状态均为有限值，回退次数为 0。",
+            "en": "The pinned Jittor run on an RTX 4090 stopped in VQModel loading at a None child module. With the compatibility candidates on Jittor `0ab80932e` and UVit checkpoint keyword forwarding fixed, aMUSEd-256 ran two FP16 LoRA training iterations with gradient checkpointing and saved checkpoint-2. The gradient scaler skipped one update and the CUDA optimizer state confirms one completed update. The saved LoRA and optimizer tensors were finite, with zero backend fallback."
           }
         },
         "rocm": {

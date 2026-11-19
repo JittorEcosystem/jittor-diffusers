@@ -45,7 +45,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 RTX 4090 复跑进入 VQModel 权重加载。遍历子模块时收到了 None，训练尚未启动。 在 `0ab80932e` 加候选修复后已进入训练。原始 UVit checkpoint 包装器拒绝 encoder_hidden_states 关键字，在原生 PyTorch 复现，保留重算的修复已排队。 |
+| NVIDIA / CUDA | 阻塞 | 固定 Jittor 版本的 RTX 4090 复跑在 VQModel 权重加载时收到了空子模块。在 Jittor `0ab80932e` 加兼容候选修复并修正 UVit checkpoint 关键字传递后，aMUSEd-256 保留梯度重算，完成两次 FP16 LoRA 训练迭代并保存 checkpoint-2。FP16 梯度缩放器跳过一次更新，CUDA 优化器状态确认一次实际更新。保存的 LoRA 权重和优化器状态均为有限值，回退次数为 0。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 

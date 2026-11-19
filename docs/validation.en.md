@@ -45,7 +45,7 @@ Upstream example: [`examples/amused`](https://github.com/huggingface/diffusers/t
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The pinned RTX 4090 rerun reached VQModel checkpoint loading. Module traversal returned a None entry before training could begin. With the compatibility candidates on `0ab80932e`, training starts and stops at encoder_hidden_states in the original UVit checkpoint wrapper. Native PyTorch reproduces the keyword error. A checkpoint-preserving repair is queued. |
+| NVIDIA / CUDA | Blocked | The pinned Jittor run on an RTX 4090 stopped in VQModel loading at a None child module. With the compatibility candidates on Jittor `0ab80932e` and UVit checkpoint keyword forwarding fixed, aMUSEd-256 ran two FP16 LoRA training iterations with gradient checkpointing and saved checkpoint-2. The gradient scaler skipped one update and the CUDA optimizer state confirms one completed update. The saved LoRA and optimizer tensors were finite, with zero backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
