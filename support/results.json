@@ -643,6 +643,44 @@
       "collected": 86,
       "passed": 86,
       "compat_note": "85 of 107 community modules import under jittor-compat (the 22 failures need optional packages: k-diffusion, IPEX, TensorRT, unCLIP, AnimateDiff, CogVideoX, faithdiff); ComposableStableDiffusionPipeline loads a tiny SD model and generates a 64x64 image (out.images[0].size == (64, 64)) on an RTX 4090"
+    },
+    "discrete-diffusion:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/discrete_diffusion/train_llada2.py",
+      "suites": {
+        "train_llada2.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/discrete_diffusion/train_llada2.py",
+        "--use_dummy_data",
+        "--num_dummy_samples=8",
+        "--max_train_steps=2",
+        "--per_device_train_batch_size=1",
+        "--output_dir=/tmp/eco-llada"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "train_llada2.py::train"
+      ],
+      "collected": 1,
+      "passed": 1,
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3"
+      },
+      "recorded_at": "2026-11-19T14:05:50.178434+00:00",
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "official LLaDA2 masked-diffusion training runs 2 steps on dummy data and writes the model shards (exit 0) on an RTX 4090"
     }
   },
   "suites": {
