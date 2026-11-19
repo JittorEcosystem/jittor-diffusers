@@ -26,10 +26,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "advanced-diffusion-training:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_dreambooth_lora_sd15_advanced.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -165,10 +166,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "community:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite community modules,composable_stable_diffusion.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -199,10 +201,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "consistency-distillation:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_lcm_distill_lora_sdxl.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -233,10 +236,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "controlnet:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_controlnet.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -337,10 +341,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "custom-diffusion:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/custom_diffusion/train_custom_diffusion.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -371,10 +376,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "discrete-diffusion:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_llada2.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -408,10 +414,11 @@
           "scope": "official suite examples/dreambooth/train_dreambooth.py"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "dreambooth:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/dreambooth/train_dreambooth.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -510,10 +517,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "instruct-pix2pix:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_instruct_pix2pix.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -754,10 +762,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "server:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite server.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -788,10 +797,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "t2i-adapter:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_t2i_adapter_sdxl.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -825,10 +835,11 @@
           "scope": "official suite examples/text_to_image/train_text_to_image.py"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "text-to-image:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/text_to_image/train_text_to_image.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -861,10 +872,11 @@
           "scope": "official suite examples/textual_inversion/textual_inversion.py"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "textual-inversion:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/textual_inversion/textual_inversion.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -894,10 +906,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "unconditional-image-generation:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_unconditional.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -928,10 +941,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "vqgan:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_vqgan.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",

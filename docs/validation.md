@@ -32,9 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_dreambooth_lora_sd15_advanced.py |
-
-证据：`support/results.json` 的 `advanced-diffusion-training:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -86,9 +84,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite community modules,composable_stable_diffusion.py |
-
-证据：`support/results.json` 的 `community:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -101,9 +97,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_lcm_distill_lora_sdxl.py |
-
-证据：`support/results.json` 的 `consistency-distillation:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -116,9 +110,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_controlnet.py |
-
-证据：`support/results.json` 的 `controlnet:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -157,9 +149,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite examples/custom_diffusion/train_custom_diffusion.py |
-
-证据：`support/results.json` 的 `custom-diffusion:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -172,9 +162,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_llada2.py |
-
-证据：`support/results.json` 的 `discrete-diffusion:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -189,9 +177,7 @@
 | CPU | 已验证 | official suite examples/dreambooth/train_dreambooth.py |
 
 证据：`support/results.json` 的 `dreambooth:cpu`（`python tools/run_upstream_tests.py` 生成）。
-| NVIDIA / CUDA | 已验证 | official suite examples/dreambooth/train_dreambooth.py |
-
-证据：`support/results.json` 的 `dreambooth:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official dreambooth example: two training steps then a full pipeline save on tiny-sd |
 
@@ -234,9 +220,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_instruct_pix2pix.py |
-
-证据：`support/results.json` 的 `instruct-pix2pix:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -327,9 +311,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite server.py |
-
-证据：`support/results.json` 的 `server:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -342,9 +324,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_t2i_adapter_sdxl.py |
-
-证据：`support/results.json` 的 `t2i-adapter:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -359,9 +339,7 @@
 | CPU | 已验证 | official suite examples/text_to_image/train_text_to_image.py |
 
 证据：`support/results.json` 的 `text-to-image:cpu`（`python tools/run_upstream_tests.py` 生成）。
-| NVIDIA / CUDA | 已验证 | official suite examples/text_to_image/train_text_to_image.py |
-
-证据：`support/results.json` 的 `text-to-image:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official text_to_image example: two steps on an imagefolder with captions, model saved |
 
@@ -378,9 +356,7 @@
 | CPU | 已验证 | official suite examples/textual_inversion/textual_inversion.py |
 
 证据：`support/results.json` 的 `textual-inversion:cpu`（`python tools/run_upstream_tests.py` 生成）。
-| NVIDIA / CUDA | 已验证 | official suite examples/textual_inversion/textual_inversion.py |
-
-证据：`support/results.json` 的 `textual-inversion:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official textual_inversion example: two steps, learned embeddings saved |
 
@@ -395,9 +371,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_unconditional.py |
-
-证据：`support/results.json` 的 `unconditional-image-generation:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
@@ -410,8 +384,6 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train_vqgan.py |
-
-证据：`support/results.json` 的 `vqgan:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
