@@ -681,6 +681,94 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "official LLaDA2 masked-diffusion training runs 2 steps on dummy data and writes the model shards (exit 0) on an RTX 4090"
+    },
+    "vqgan:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3"
+      },
+      "recorded_at": "2026-11-19T15:05:41.721357+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/vqgan/train_vqgan.py",
+      "suites": {
+        "train_vqgan.py": []
+      },
+      "command": [
+        "python",
+        "examples/vqgan/train_vqgan.py",
+        "--train_data_dir=docs/source/en/imgs",
+        "--resolution=128",
+        "--train_batch_size=1",
+        "--max_train_steps=2",
+        "--output_dir=/tmp/eco-vqgan",
+        "--report_to",
+        "wandb"
+      ],
+      "nodes": [
+        "train_vqgan.py::train"
+      ],
+      "compat_note": "official VQGAN training runs 2 steps at resolution 128 and saves the model on an RTX 4090 (32/64 trigger a BatchNorm 1x1 spatial error in the discriminator)"
+    },
+    "unconditional-image-generation:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3"
+      },
+      "recorded_at": "2026-11-19T15:05:41.721357+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/unconditional_image_generation/train_unconditional.py",
+      "suites": {
+        "train_unconditional.py": []
+      },
+      "command": [
+        "python",
+        "examples/unconditional_image_generation/train_unconditional.py",
+        "--dataset_name=/tmp/eco-diff-uncond",
+        "--resolution=64",
+        "--center_crop",
+        "--random_flip",
+        "--output_dir=/tmp/eco-diff-uncond-out",
+        "--train_batch_size=2",
+        "--num_epochs=1",
+        "--gradient_accumulation_steps=1",
+        "--learning_rate=1e-4",
+        "--lr_warmup_steps=0",
+        "--save_images_epochs=1",
+        "--save_model_epochs=1",
+        "--mixed_precision=no"
+      ],
+      "nodes": [
+        "train_unconditional.py::train",
+        "train_unconditional.py::sample",
+        "train_unconditional.py::save"
+      ],
+      "compat_note": "official unconditional training completes one epoch on 8 synthetic 64x64 images, runs the 1000-step sampling loop, and saves the pipeline (exit 0) on an RTX 4090; tensorboard installed for the default reporter"
     }
   },
   "suites": {
