@@ -96,6 +96,51 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes applied"
+    },
+    "dreambooth:cpu": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/dreambooth/train_dreambooth.py",
+      "suites": {
+        "examples/dreambooth/train_dreambooth.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diff-only/bin/python",
+        "examples/dreambooth/train_dreambooth.py",
+        "--pretrained_model_name_or_path=hf-internal-testing/tiny-stable-diffusion-torch",
+        "--instance_data_dir=/tmp/eco-diff/db",
+        "--instance_prompt=a photo of sks cat",
+        "--resolution=64",
+        "--train_batch_size=1",
+        "--max_train_steps=2",
+        "--learning_rate=5e-6",
+        "--output_dir=/tmp/eco-diff/db-out",
+        "--mixed_precision=no",
+        "--gradient_accumulation_steps=1",
+        "--checkpointing_steps=1000"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "examples/dreambooth/train_dreambooth.py::run"
+      ],
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3",
+        "huggingface_hub": "1.33.0"
+      },
+      "recorded_at": "2026-11-19T04:21:13.633068+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes applied"
     }
   },
   "suites": {

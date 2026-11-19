@@ -18,7 +18,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Cosmos3](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | Unverified | Blocked | Not applicable | Unverified |
 | [Custom diffusion](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/custom_diffusion) | Unverified | Blocked | Not applicable | Unverified |
 | [Discrete diffusion](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/discrete_diffusion) | Unverified | Blocked | Not applicable | Unverified |
-| [DreamBooth](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/dreambooth) | Unverified | Blocked | Not applicable | Unverified |
+| [DreamBooth](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/dreambooth) | Verified | Blocked | Not applicable | Unverified |
 | [Flux control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | Unverified | Blocked | Not applicable | Unverified |
 | [Inference](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference) | Unverified | Blocked | Not applicable | Unverified |
 | [InstructPix2Pix](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/instruct_pix2pix) | Unverified | Blocked | Not applicable | Unverified |
