@@ -141,6 +141,52 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes applied"
+    },
+    "dreambooth:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/dreambooth/train_dreambooth.py",
+      "suites": {
+        "examples/dreambooth/train_dreambooth.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/dreambooth/train_dreambooth.py",
+        "--pretrained_model_name_or_path=/home/yizhang/.cache/huggingface/hub/models--stable-diffusion-v1-5--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+        "--instance_data_dir=/tmp/eco-diff/dbsd",
+        "--instance_prompt=a photo of sks cat",
+        "--resolution=128",
+        "--gradient_checkpointing",
+        "--train_batch_size=1",
+        "--max_train_steps=2",
+        "--learning_rate=5e-6",
+        "--output_dir=/tmp/eco-diff/dbsd-out",
+        "--mixed_precision=fp16",
+        "--gradient_accumulation_steps=1",
+        "--checkpointing_steps=1000"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "examples/dreambooth/train_dreambooth.py::run"
+      ],
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "upstream_version": "v0.43.0",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "diffusers": "0.44.0.dev0",
+        "transformers": "5.5.3",
+        "huggingface_hub": "1.33.0"
+      },
+      "recorded_at": "2026-11-19T06:50:56.117270+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes, SD1.5 weights, fp16, gradient checkpointing and a 64G Slurm memory reservation"
     }
   },
   "suites": {
