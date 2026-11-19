@@ -20,7 +20,7 @@
 | [离散扩散](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/discrete_diffusion) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [DreamBooth](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/dreambooth) | 已验证 | 已验证 | 不适用 | 已验证 |
 | [Flux 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [推理](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference) | 未验证 | 已验证 | 不适用 | 已验证 |
+| [推理](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference) | 未验证 | 未验证 | 不适用 | 已验证 |
 | [InstructPix2Pix](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/instruct_pix2pix) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [模型搜索](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | 未验证 | 阻塞 | 不适用 | 阻塞 |

@@ -219,9 +219,7 @@ Upstream example: [`examples/inference`](https://github.com/huggingface/diffuser
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite image_to_image.py,inpainting.py |
-
-Evidence: `inference:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The pinned image_to_image.py and inpainting.py only import the pipelines and emit deprecation warnings. CUDA verification awaits the image-to-image and inpainting workflows linked from the upstream README. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official examples/inference scripts (deprecated import-only stubs for StableDiffusionImg2ImgPipeline and StableDiffusionInpaintPipeline) both execute with exit 0 |
 

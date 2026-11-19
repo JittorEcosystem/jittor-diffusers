@@ -219,9 +219,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite image_to_image.py,inpainting.py |
-
-证据：`support/results.json` 的 `inference:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 固定提交中的 image_to_image.py 和 inpainting.py 已弃用，仅导入管线并发出警告。待执行上游 README 指向的实际图生图和修补管线。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official examples/inference scripts (deprecated import-only stubs for StableDiffusionImg2ImgPipeline and StableDiffusionInpaintPipeline) both execute with exit 0 |
 

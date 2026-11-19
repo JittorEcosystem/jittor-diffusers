@@ -325,41 +325,6 @@
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes, SD1.5 weights, fp16, gradient checkpointing and a 64G Slurm memory reservation"
     },
-    "inference:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "suite": "examples/inference",
-      "suites": {
-        "image_to_image.py": [],
-        "inpainting.py": []
-      },
-      "command": [
-        "/home/yizhang/envs/eco-diffusers/bin/python",
-        "examples/inference/image_to_image.py && python examples/inference/inpainting.py"
-      ],
-      "exit_code": 0,
-      "nodes": [
-        "image_to_image.py::import",
-        "inpainting.py::import"
-      ],
-      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
-      "upstream_version": "v0.43.0",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "diffusers": "0.44.0.dev0",
-        "transformers": "5.5.3"
-      },
-      "recorded_at": "2026-11-19T13:28:57.494165+00:00",
-      "collected": 2,
-      "passed": 2,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "compat_note": "both official scripts are deprecation shims: they import StableDiffusionImg2ImgPipeline / StableDiffusionInpaintPipeline from diffusers and exit 0; measured on an RTX 4090"
-    },
     "controlnet:cuda": {
       "schema_version": 1,
       "backend": "jittor",
