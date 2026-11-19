@@ -31,6 +31,6 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Server](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server) | Unverified | Blocked | Not applicable | Unverified |
 | [T2I-Adapter](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/t2i_adapter) | Unverified | Blocked | Not applicable | Unverified |
 | [Text-to-image](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/text_to_image) | Verified | Blocked | Not applicable | Unverified |
-| [Textual inversion](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/textual_inversion) | Unverified | Blocked | Not applicable | Unverified |
+| [Textual inversion](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/textual_inversion) | Verified | Blocked | Not applicable | Unverified |
 | [Unconditional image generation](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/unconditional_image_generation) | Unverified | Blocked | Not applicable | Unverified |
 | [VQGAN](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/vqgan) | Unverified | Blocked | Not applicable | Unverified |

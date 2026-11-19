@@ -770,7 +770,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "textual-inversion:cpu",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite examples/textual_inversion/textual_inversion.py"
         },
         "cuda": {
           "status": "blocked",
