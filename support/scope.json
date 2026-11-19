@@ -764,8 +764,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "Jittor `0ab80932e` 加兼容候选修复后，官方 SD3 服务以 tiny-SD3 权重在 RTX 4090 接受图像生成请求，HTTP 200 响应提供可下载和解码的 32×32 PNG，后端回退 0 次。固定 Jittor 版本尚待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the upstream SD3 service accepted an image-generation request on an RTX 4090 using tiny-SD3 weights. HTTP 200 returned a downloadable and decodable 32×32 PNG with zero backend fallback. The pinned Jittor version still needs a rerun."
           }
         },
         "rocm": {

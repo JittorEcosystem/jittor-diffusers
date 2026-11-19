@@ -311,7 +311,7 @@ Upstream example: [`examples/server`](https://github.com/huggingface/diffusers/t
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e` and compatibility candidates, the upstream SD3 service accepted an image-generation request on an RTX 4090 using tiny-SD3 weights. HTTP 200 returned a downloadable and decodable 32×32 PNG with zero backend fallback. The pinned Jittor version still needs a rerun. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
