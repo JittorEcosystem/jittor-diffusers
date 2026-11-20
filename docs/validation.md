@@ -356,7 +356,7 @@
 | CPU | 已验证 | official suite examples/textual_inversion/textual_inversion.py |
 
 证据：`support/results.json` 的 `textual-inversion:cpu`（`python tools/run_upstream_tests.py` 生成）。
-| NVIDIA / CUDA | 未验证 | 归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。 |
+| NVIDIA / CUDA | 未验证 | 归档日志来自原生 PyTorch。在 Jittor 0ab80932e 加 checkpoint 与设备放置修复的候选环境中，原 Textual Inversion 脚本用完整 SD1.5 权重和四张本地合成图像，在 RTX 4090 上完成两步 FP16 训练，loss 为 0.199 和 0.445。保存的 <cat> 向量尺寸为 1×768，所有元素均为有限值并与初始化向量不同，后端回退 0 次。固定框架版本仍待验证。Slurm 194629。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official textual_inversion example: two steps, learned embeddings saved |
 

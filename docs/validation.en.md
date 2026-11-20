@@ -356,7 +356,7 @@ Upstream example: [`examples/textual_inversion`](https://github.com/huggingface/
 | CPU | Verified | official suite examples/textual_inversion/textual_inversion.py |
 
 Evidence: `textual-inversion:cpu` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | The archived log used native PyTorch. With checkpoint and device placement fixes on Jittor 0ab80932e, the unchanged Textual Inversion script completed two FP16 training steps on an RTX 4090 using full SD1.5 weights and four local synthetic images. Losses were 0.199 and 0.445. All 768 entries of the saved <cat> embedding were finite and differed from their initialized values. Backend fallback was zero. The pinned framework remains unverified. Slurm 194629. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official textual_inversion example: two steps, learned embeddings saved |
 
