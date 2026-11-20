@@ -149,7 +149,7 @@ Upstream example: [`examples/custom_diffusion`](https://github.com/huggingface/d
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run. |
+| NVIDIA / CUDA | Unverified | The archived log used native PyTorch. With the cuDNN checkpoint fix in Jittor #18213 on 0ab80932e, the official Custom Diffusion recipe completed both FP16 training steps on an RTX 4090, with losses 2.35 and 0.608. All 32 attention tensors and the learned token embedding were finite, with zero backend fallback. During final validation, reloading the embedding reached a MultivariateNormal device mismatch between CPU noise and a CUDA covariance factor. The complete workflow on the pinned version remains unverified. Slurm 194588. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 

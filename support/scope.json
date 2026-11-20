@@ -343,8 +343,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
-            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+            "zh": "归档日志来自原生 PyTorch。Jittor 0ab80932e 加 #18213 的 cuDNN checkpoint 修复后，官方 Custom Diffusion 配方在 RTX 4090 完成两步 FP16 训练，loss 2.35、0.608，保存的 32 块注意力权重与一块词嵌入均为有限值，后端回退 0 次。加载词嵌入进行最后验证时，MultivariateNormal 混用 CPU 随机样本和 CUDA 协方差因子。固定版本的完整流程仍待验证。Slurm 194588。",
+            "en": "The archived log used native PyTorch. With the cuDNN checkpoint fix in Jittor #18213 on 0ab80932e, the official Custom Diffusion recipe completed both FP16 training steps on an RTX 4090, with losses 2.35 and 0.608. All 32 attention tensors and the learned token embedding were finite, with zero backend fallback. During final validation, reloading the embedding reached a MultivariateNormal device mismatch between CPU noise and a CUDA covariance factor. The complete workflow on the pinned version remains unverified. Slurm 194588."
           }
         },
         "rocm": {
