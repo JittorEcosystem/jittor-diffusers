@@ -162,7 +162,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 最新框架候选在 RTX 4090 完成 LLaDA2 脚本并保存 BF16 模型。核对最终权重发现，289 个未调整形状的张量与初始权重相同，调整形状后的词嵌入采样值量级异常。训练更新仍需验证。 |
+| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 加兼容与 CPU BF16 写入修复后，Qwen2.5-0.5B 缩容时重叠词嵌入逐值保持。官方 LLaDA2 用原 8 条合成输入在 RTX 4090 上完成 2 步，loss 35.4411、34.8361。最终 290 个张量均为有限值，182 个张量较初始权重有更新，回退 0 次。固定 Jittor 版本仍待复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 

@@ -378,8 +378,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "最新框架候选在 RTX 4090 完成 LLaDA2 脚本并保存 BF16 模型。核对最终权重发现，289 个未调整形状的张量与初始权重相同，调整形状后的词嵌入采样值量级异常。训练更新仍需验证。",
-            "en": "The current framework candidate completed the LLaDA2 script on an RTX 4090 and saved the BF16 model. The final audit found 289 unresized tensors unchanged and unexpectedly small sampled values in the resized embedding. Training updates still need validation."
+            "zh": "Jittor `0ab80932e` 加兼容与 CPU BF16 写入修复后，Qwen2.5-0.5B 缩容时重叠词嵌入逐值保持。官方 LLaDA2 用原 8 条合成输入在 RTX 4090 上完成 2 步，loss 35.4411、34.8361。最终 290 个张量均为有限值，182 个张量较初始权重有更新，回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e`, the compatibility candidates and the CPU BF16 storage-write fix, Qwen2.5-0.5B retained each overlapping embedding value during resizing. The official LLaDA2 recipe completed two steps on an RTX 4090 using the same eight synthetic inputs, with losses of 35.4411 and 34.8361. All 290 tensors were finite, 182 changed from the initial weights, and fallback was zero. The pinned Jittor version still needs verification."
           }
         },
         "rocm": {

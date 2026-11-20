@@ -162,7 +162,7 @@ Upstream example: [`examples/discrete_diffusion`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The current framework candidate completed the LLaDA2 script on an RTX 4090 and saved the BF16 model. The final audit found 289 unresized tensors unchanged and unexpectedly small sampled values in the resized embedding. Training updates still need validation. |
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e`, the compatibility candidates and the CPU BF16 storage-write fix, Qwen2.5-0.5B retained each overlapping embedding value during resizing. The official LLaDA2 recipe completed two steps on an RTX 4090 using the same eight synthetic inputs, with losses of 35.4411 and 34.8361. All 290 tensors were finite, 182 changed from the initial weights, and fallback was zero. The pinned Jittor version still needs verification. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
