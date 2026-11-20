@@ -26,10 +26,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "advanced-diffusion-training:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_dreambooth_lora_sd15_advanced.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 高级 SD1.5 LoRA 在 RTX 4090 使用 tiny SD 与上游自带图像样本，完成 2 步并保存权重。保存的张量均为有限值，48 个零初始化 LoRA 输出投影发生更新，最终报告的 loss 为 1.07，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official advanced SD1.5 LoRA workflow completed 2 steps and saved weights on an RTX 4090 using tiny SD and the images supplied by upstream. Saved tensors were finite, 48 zero-initialized LoRA output projections changed, and the final reported loss was 1.07, with zero backend fallback. The pinned Jittor version still needs validation."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -62,8 +63,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：本环境里 diffusers 0.43 的官方训练示例无法导入 transformers——diffusers 需要 huggingface_hub>=1.0（from huggingface_hub import resolve_revision），而 transformers 4.56.2 要求 hub<1.0；transformers 5.x 又因 shim 报告 torch 2.0.2（<2.6）而禁用 PyTorch。这是上游依赖区间冲突，需要在 jittor-compat 修复 torchao 导入（Jittor/jittor#18190）并用可加载 PyTorch 的 transformers 版本后重跑。",
-            "en": "Measured on an RTX 4090: the official diffusers training example cannot import transformers in this environment. diffusers 0.43 needs huggingface_hub>=1.0 (`from huggingface_hub import resolve_revision`), transformers 4.56.2 requires hub<1.0, and transformers 5.x disables PyTorch because the shim reports torch 2.0.2 (<2.6). That is an upstream dependency-range conflict; it needs Jittor/jittor#18190 merged and a transformers version that loads PyTorch before the example can run."
+            "zh": "固定 Jittor 版本的 RTX 4090 复跑在 VQModel 权重加载时收到了空子模块。在 Jittor `0ab80932e` 加兼容候选修复并修正 UVit checkpoint 关键字传递后，aMUSEd-256 保留梯度重算，完成两次 FP16 LoRA 训练迭代并保存 checkpoint-2。FP16 梯度缩放器跳过一次更新，CUDA 优化器状态确认一次实际更新。保存的 LoRA 权重和优化器状态均为有限值，回退次数为 0。",
+            "en": "The pinned Jittor run on an RTX 4090 stopped in VQModel loading at a None child module. With the compatibility candidates on Jittor `0ab80932e` and UVit checkpoint keyword forwarding fixed, aMUSEd-256 ran two FP16 LoRA training iterations with gradient checkpointing and saved checkpoint-2. The gradient scaler skipped one update and the CUDA optimizer state confirms one completed update. The saved LoRA and optimizer tensors were finite, with zero backend fallback."
           }
         },
         "rocm": {
@@ -165,10 +166,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "community:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite community modules,composable_stable_diffusion.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "Jittor `0ab80932e` 加兼容候选修复后，ComposableStableDiffusionPipeline 使用 tiny SD 权重在 RTX 4090 生成并保存一张 64×64 PNG。UNet、VAE 和文本编码器均在 CUDA，回退 0 次。固定 Jittor 版本仍需复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the ComposableStableDiffusionPipeline produced a verified 64×64 PNG on an RTX 4090 using the tiny SD weights. UNet, VAE, and the text encoder were on CUDA, with zero backend fallback. The pinned Jittor version still needs a rerun."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -199,10 +201,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "consistency-distillation:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_lcm_distill_lora_sdxl.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 SDXL LCM 蒸馏 在 RTX 4090 使用 tiny SDXL 教师和原缓存图文数据，完成 2 步并保存权重。保存的张量均为有限值，177 个零初始化 LoRA 输出投影发生更新，最终报告的 loss 为 0.00128，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official SDXL LCM distillation workflow completed 2 steps and saved weights on an RTX 4090 using the tiny SDXL teacher and the original cached image-text data. Saved tensors were finite, 177 zero-initialized LoRA output projections changed, and the final reported loss was 0.00128, with zero backend fallback. The pinned Jittor version still needs validation."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -233,10 +236,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "controlnet:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_controlnet.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 ControlNet 在 RTX 4090 使用 tiny SD、tiny ControlNet 和 fill10，完成 6 步并保存权重。保存的张量均为有限值，相比第 3 步检查点有 170 个张量更新，最终报告的 loss 为 1.03，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official ControlNet workflow completed 6 steps and saved weights on an RTX 4090 using tiny SD, tiny ControlNet, and fill10. Saved tensors were finite, 170 tensors changed from checkpoint 3, and the final reported loss was 1.03, with zero backend fallback. The pinned Jittor version still needs validation."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -337,10 +341,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "custom-diffusion:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/custom_diffusion/train_custom_diffusion.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档日志来自原生 PyTorch。Jittor 0ab80932e 加 checkpoint、MultivariateNormal 放置和抗锯齿缩放修复后，未修改的官方脚本在 RTX 4090 以完整 SD1.5 权重和四张本地合成输入完成两步 FP16 训练。保存及重载 32 个注意力张量和一个有限值词嵌入。默认图像预处理和安全检查器完成 25 步去噪后的验证，TensorBoard 保存一张 512×512 PNG，后端回退 0 次。固定框架版本仍待验证。Slurm 194634。",
+            "en": "The archived log used native PyTorch. With the checkpoint, MultivariateNormal placement, and antialiased resize fixes on Jittor 0ab80932e, the unchanged official script completed two FP16 training steps with the full SD1.5 weights and four local synthetic images on an RTX 4090. It saved and reloaded 32 attention tensors and one finite token embedding. The default preprocessing and safety checker completed validation after 25 denoising steps. TensorBoard contained one 512×512 PNG, with zero backend fallback. The pinned framework remains unverified. Slurm 194634."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -371,10 +376,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "discrete-diffusion:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_llada2.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "Jittor `0ab80932e` 加兼容与 CPU BF16 写入修复后，Qwen2.5-0.5B 缩容时重叠词嵌入逐值保持。官方 LLaDA2 用原 8 条合成输入在 RTX 4090 上完成 2 步，loss 35.4411、34.8361。最终 290 个张量均为有限值，182 个张量较初始权重有更新，回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e`, the compatibility candidates and the CPU BF16 storage-write fix, Qwen2.5-0.5B retained each overlapping embedding value during resizing. The official LLaDA2 recipe completed two steps on an RTX 4090 using the same eight synthetic inputs, with losses of 35.4411 and 34.8361. All 290 tensors were finite, 182 changed from the initial weights, and fallback was zero. The pinned Jittor version still needs verification."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -408,10 +414,11 @@
           "scope": "official suite examples/dreambooth/train_dreambooth.py"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "dreambooth:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/dreambooth/train_dreambooth.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -476,10 +483,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "inference:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite image_to_image.py,inpainting.py"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 复跑图生图和修补的当前管线路径时，兼容层缺少 torch.nn.parameter.is_lazy，管线初始化失败。 在 `0ab80932e` 加候选修复后，两条当前管线分别生成了一张 64×64 图像，RTX 4090 实测回退次数为 0。固定 Jittor 版本仍需复验。",
+            "en": "The current image-to-image and inpainting pipelines stopped during initialization on the RTX 4090 because the compatibility frontend lacks torch.nn.parameter.is_lazy. With the compatibility candidates on `0ab80932e`, the current image-to-image and inpainting pipelines each generated one 64×64 image on an RTX 4090 with zero backend fallback. The pinned Jittor configuration still requires verification."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -509,10 +517,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "instruct-pix2pix:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_instruct_pix2pix.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "Jittor `0ab80932e` 加兼容候选修复后，官方 InstructPix2Pix 以 tiny SD 和原小型图像编辑数据在 RTX 4090 上完成 6 步并保存管线。最终权重均为有限值，检查点 3 至 6 有 304 个 UNet 张量更新，最终 loss 0.928，后端回退 0 次。固定 Jittor 版本仍需复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official InstructPix2Pix script completed six steps and saved the pipeline on an RTX 4090 using tiny SD and the same small image-editing dataset. The final model tensors were finite, 304 UNet tensors changed between checkpoints 3 and 6, and final reported loss was 0.928, with zero backend fallback. The pinned Jittor version still needs validation."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -753,10 +762,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "server:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite server.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "Jittor `0ab80932e` 加兼容候选修复后，官方 SD3 服务以 tiny-SD3 权重在 RTX 4090 接受图像生成请求，HTTP 200 响应提供可下载和解码的 32×32 PNG，后端回退 0 次。固定 Jittor 版本尚待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the upstream SD3 service accepted an image-generation request on an RTX 4090 using tiny-SD3 weights. HTTP 200 returned a downloadable and decodable 32×32 PNG with zero backend fallback. The pinned Jittor version still needs a rerun."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -787,10 +797,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "t2i-adapter:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_t2i_adapter_sdxl.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "在 Jittor `0ab80932e` 和兼容候选修复下，官方 SDXL T2I-Adapter 在 RTX 4090 使用 tiny SDXL、tiny Adapter 和 fill10，完成 9 步并保存权重。保存的张量均为有限值，相比第 3 步检查点有 20 个张量更新，最终报告的 loss 为 1.14，后端回退 0 次。固定 Jittor 版本仍待复验。",
+            "en": "With Jittor `0ab80932e` and compatibility candidates, the official SDXL T2I-Adapter workflow completed 9 steps and saved weights on an RTX 4090 using tiny SDXL, tiny Adapter, and fill10. Saved tensors were finite, 20 tensors changed from checkpoint 3, and the final reported loss was 1.14, with zero backend fallback. The pinned Jittor version still needs validation."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -824,10 +835,11 @@
           "scope": "official suite examples/text_to_image/train_text_to_image.py"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "text-to-image:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/text_to_image/train_text_to_image.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -860,10 +872,11 @@
           "scope": "official suite examples/textual_inversion/textual_inversion.py"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "textual-inversion:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/textual_inversion/textual_inversion.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档日志来自原生 PyTorch。在 Jittor 0ab80932e 加 checkpoint 与设备放置修复的候选环境中，原 Textual Inversion 脚本用完整 SD1.5 权重和四张本地合成图像，在 RTX 4090 上完成两步 FP16 训练，loss 为 0.199 和 0.445。保存的 <cat> 向量尺寸为 1×768，所有元素均为有限值并与初始化向量不同，后端回退 0 次。固定框架版本仍待验证。Slurm 194629。",
+            "en": "The archived log used native PyTorch. With checkpoint and device placement fixes on Jittor 0ab80932e, the unchanged Textual Inversion script completed two FP16 training steps on an RTX 4090 using full SD1.5 weights and four local synthetic images. Losses were 0.199 and 0.445. All 768 entries of the saved <cat> embedding were finite and differed from their initialized values. Backend fallback was zero. The pinned framework remains unverified. Slurm 194629."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -893,10 +906,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "unconditional-image-generation:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_unconditional.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -927,10 +941,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "vqgan:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train_vqgan.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "归档 CUDA 日志来自原生 PyTorch。该官方示例仍需在 Jittor CUDA 上复跑。",
+            "en": "The archived CUDA log used native PyTorch. This official example still needs a Jittor CUDA run."
+          }
         },
         "rocm": {
           "status": "not_applicable",
