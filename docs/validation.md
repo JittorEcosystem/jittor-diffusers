@@ -149,7 +149,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 归档日志来自原生 PyTorch。Jittor 0ab80932e 加 checkpoint 和 MultivariateNormal 放置修复后，官方 Custom Diffusion 配方在 RTX 4090 完成两步 FP16 训练，保存的 32 块注意力权重及一块词嵌入均为有限值，并成功重载。用受支持的 Pillow 预处理后端保留安全检查器，完成 25 步验证去噪并将一张 512×512 PNG 写入 TensorBoard。后端回退 0 次。固定版本与默认预处理路径仍待验证。Slurm 194617。 |
+| NVIDIA / CUDA | 未验证 | 归档日志来自原生 PyTorch。Jittor 0ab80932e 加 checkpoint、MultivariateNormal 放置和抗锯齿缩放修复后，未修改的官方脚本在 RTX 4090 以完整 SD1.5 权重和四张本地合成输入完成两步 FP16 训练。保存及重载 32 个注意力张量和一个有限值词嵌入。默认图像预处理和安全检查器完成 25 步去噪后的验证，TensorBoard 保存一张 512×512 PNG，后端回退 0 次。固定框架版本仍待验证。Slurm 194634。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 

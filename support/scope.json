@@ -343,8 +343,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "归档日志来自原生 PyTorch。Jittor 0ab80932e 加 checkpoint 和 MultivariateNormal 放置修复后，官方 Custom Diffusion 配方在 RTX 4090 完成两步 FP16 训练，保存的 32 块注意力权重及一块词嵌入均为有限值，并成功重载。用受支持的 Pillow 预处理后端保留安全检查器，完成 25 步验证去噪并将一张 512×512 PNG 写入 TensorBoard。后端回退 0 次。固定版本与默认预处理路径仍待验证。Slurm 194617。",
-            "en": "The archived log used native PyTorch. With the checkpoint and MultivariateNormal placement fixes on Jittor 0ab80932e, the official Custom Diffusion recipe completed both FP16 training steps on an RTX 4090. All 32 attention tensors and the learned token embedding were finite and reloaded successfully. Using the supported Pillow preprocessing backend with the safety checker enabled, validation completed 25 denoising steps and wrote one 512×512 PNG to TensorBoard. Backend fallback was zero. The pinned version and default preprocessing path remain unverified. Slurm 194617."
+            "zh": "归档日志来自原生 PyTorch。Jittor 0ab80932e 加 checkpoint、MultivariateNormal 放置和抗锯齿缩放修复后，未修改的官方脚本在 RTX 4090 以完整 SD1.5 权重和四张本地合成输入完成两步 FP16 训练。保存及重载 32 个注意力张量和一个有限值词嵌入。默认图像预处理和安全检查器完成 25 步去噪后的验证，TensorBoard 保存一张 512×512 PNG，后端回退 0 次。固定框架版本仍待验证。Slurm 194634。",
+            "en": "The archived log used native PyTorch. With the checkpoint, MultivariateNormal placement, and antialiased resize fixes on Jittor 0ab80932e, the unchanged official script completed two FP16 training steps with the full SD1.5 weights and four local synthetic images on an RTX 4090. It saved and reloaded 32 attention tensors and one finite token embedding. The default preprocessing and safety checker completed validation after 25 denoising steps. TensorBoard contained one 512×512 PNG, with zero backend fallback. The pinned framework remains unverified. Slurm 194634."
           }
         },
         "rocm": {
