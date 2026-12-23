@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Run one selected official upstream suite from the pinned snapshot.
+"""Run one official upstream suite from the pinned snapshot.
 
 The snapshot under `upstream/snapshot/` is the provenance copy; the tests import
 the pinned upstream package installed in this environment, never package code
 copied into the repository. The evidence file is written outside the repository
 and grants no support status by itself: review it and import with
 `python tools/support_matrix.py --record ... --case ... --device ...`.
+
+Suites may point to one test file, one test directory, or the complete `tests`
+directory. The `all` suite therefore runs the complete upstream test tree.
 """
 
 import argparse
@@ -86,8 +89,9 @@ def main(argv=None):
     snapshot = ROOT / "upstream" / "snapshot"
     selected = list(suites[args.suite])
     for rel in selected:
-        if not (snapshot / rel.split("::", 1)[0]).is_file():
-            parser.error("missing snapshot file: " + rel)
+        target = snapshot / rel.split("::", 1)[0]
+        if not target.is_file() and not target.is_dir():
+            parser.error("missing snapshot path: " + rel)
     report = args.evidence.with_suffix(args.evidence.suffix + ".junit.xml")
     command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
                "--junitxml", str(report), *args.pytest_arg, *platform_args, *selected]
