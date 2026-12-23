@@ -1,12 +1,42 @@
 {
   "schema_version": 1,
-  "interpretation": "Selected official suites from the pinned snapshot. A run is not a support declaration until its evidence is imported with support_matrix.py --record.",
+  "interpretation": "Official tests from the pinned snapshot. `all` runs the complete upstream tests tree; directory suites allow partitioned runs. A run is not a support declaration until its evidence is imported with support_matrix.py --record.",
   "suites": {
     "smoke": [
       "tests/schedulers/test_scheduler_ddim.py"
     ],
     "schedulers": [
-      "tests/schedulers/test_scheduler_ddpm.py"
+      "tests/schedulers"
+    ],
+    "models": [
+      "tests/models"
+    ],
+    "pipelines": [
+      "tests/pipelines"
+    ],
+    "modular_pipelines": [
+      "tests/modular_pipelines"
+    ],
+    "lora": [
+      "tests/lora"
+    ],
+    "hooks": [
+      "tests/hooks"
+    ],
+    "quantization": [
+      "tests/quantization"
+    ],
+    "single_file": [
+      "tests/single_file"
+    ],
+    "others": [
+      "tests/others"
+    ],
+    "remote": [
+      "tests/remote"
+    ],
+    "all": [
+      "tests"
     ]
   }
 }

@@ -4,11 +4,11 @@
 - 固定版本：v0.43.0
 - 固定提交：`e84bda1c0005da3f48cc4c899635438cb0aa13c1`
 
-本仓**不内置上游快照，也不复制示例代码**：官方源码、示例、测试与权重都从上游按上述
-提交获取。`upstream/lock.json` 是机器可读的声明，并记录每个官方示例的路径、类型与
-入口；`support/tasks.json` 是它的任务视图。`support/upstream-suites.json` 记录选定的
-可执行测试（当前为空，尚未登记运行）。来源校验由 `tools/upstream_inventory.py` 与
-主机契约检查。
+本仓**不复制上游包源码、示例代码或权重**。为了让单测来源固定且可审计，
+`upstream/snapshot/tests/` 保存固定提交下上游 `tests/` 目录的完整逐字副本；运行时这些
+测试导入环境中单独安装的固定版本 `diffusers`，不使用快照里的包代码。许可证也一并保存。
 
-`upstream/snapshot/` 保存选定官方测试与许可证的逐字副本（`upstream/lock.json` 的 `files`
-记录逐文件 SHA-256）；运行时这些测试导入单独安装的固定上游包，不使用快照里的包代码。
+`upstream/lock.json` 是机器可读的声明，记录固定提交、每个测试文件的 SHA-256、官方示例
+清单和可运行套件。`support/upstream-suites.json` 提供 `all` 全量套件以及按目录拆分的
+套件，便于在 GPU 机器上分批执行。来源校验由 `tools/upstream_inventory.py`、
+`tools/support_matrix.py --check` 与主机契约检查。
