@@ -34,3 +34,5 @@
 | [文本反演](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/textual_inversion) | 已验证 | 已验证 | 不适用 | 已验证 |
 | [无条件图像生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/unconditional_image_generation) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [VQGAN](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/vqgan) | 未验证 | 已验证 | 不适用 | 阻塞 |
+
+[其他计图版本的 CUDA 复测](validation.md#cuda-retest)
