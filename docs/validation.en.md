@@ -417,3 +417,26 @@ Upstream example: [`examples/vqgan`](https://github.com/huggingface/diffusers/tr
 Evidence: `vqgan:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
+
+<a id="cuda-retest"></a>
+
+## CUDA retest on a separate Jittor revision
+
+These results cover only the listed configurations. The support table uses the repository pin. Each task has its own exit code. Adapted runs cover only the indicated adaptations.
+
+2026-12-24 · 1 × NVIDIA GeForce RTX 4090 · [Jittor `afc36265a2e3`](https://github.com/Jittor/jittor/commit/afc36265a2e3ab8ef2d9dc5195317d540d2e5df5) · Diffusers `e84bda1c0005`
+
+| Task | Result | Configuration and observations |
+| --- | --- | --- |
+| [Amused training](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | Passed | Two steps with the upstream script and a tiny 16×16 fixture updated all 64 weight tensors. |
+| [CogVideo](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | Failed | Text-to-video training mixed CPU and CUDA tensors during resizing on both tiny and 2B checkpoints. Tiny image-to-video training hit an in-place modification during backward. |
+| [CogView4 control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | Failed | Tiny training stopped while loading the GLM encoder. The rotary embedding power operation raised AttributeError during a meta device check. |
+| [Cosmos](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | Failed | The upstream training script hit AttributeError in the meta device check for Qwen2.5-VL rotary embeddings. A separate vector_norm check rejected the dtype argument. |
+| [Cosmos3](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | Failed | The CLI with a local tiny model registered stopped on a meta tensor without data during CUDA transfer. No video was generated. |
+| [Flux control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | Passed | Both upstream training scripts ran two steps on a tiny model. Full and LoRA weights each produced a 32×32 image on the GPU after reload. |
+| [Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | Passed | The upstream prior and decoder scripts each ran two steps on tiny models, updating 32 and 184 tensors respectively. Two-stage inference produced a 32×32 image. |
+| [Model search](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | Passed | An adapted keyword search selected a local tiny Stable Diffusion snapshot for text-to-image, image-to-image and inpainting. Online search remains untested. |
+| [Profiling](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/profiling) | Passed | An adapted 32×32 FLUX fixture covered latents, decoding, five timed runs and regional compilation. The maximum absolute difference from eager execution was 4.77e-7. |
+| [Reinforcement learning](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/reinforcement_learning) | Passed | With the offline checkpoint index restored, adapted Push-T and Hopper inference used pretrained weights. Hopper ran three steps at each of two guidance settings with zero backend fallbacks. |
+| [Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | Passed | Adapted tiny runs covered a VAE round trip and two steps each of Huber text-to-image, DreamBooth, LoRA, multi-token textual inversion and DPO. Other projects remain untested. |
+| [Async server](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server-async) | Passed | An adapted server with a generated fixture and DavyMorgan/tiny-sd35-pipe passed concurrent PNG generation, error response and cleanup checks. The default SD3.5 Medium remains untested. |

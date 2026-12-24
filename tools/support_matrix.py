@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -28,6 +29,11 @@ LABELS = {
         "support": "功能与芯片支持",
         "validation": "验证记录",
         "tasks": "任务",
+        "retest": "其他计图版本的 CUDA 复测",
+        "retest_note": "下表按各任务的退出码记录结果，仅覆盖所列配置。适配版通过仅代表相应改动下的表现。支持表仍按仓库固定版本判定。",
+        "observation": "运行范围与结果",
+        "passed_run": "通过",
+        "failed_run": "失败",
         "unit": "单测",
         "device": "设备",
         "result": "结果",
@@ -57,6 +63,11 @@ LABELS = {
         "support": "Feature and hardware support",
         "validation": "Validation",
         "tasks": "Task",
+        "retest": "CUDA retest on a separate Jittor revision",
+        "retest_note": "These results cover only the listed configurations. The support table uses the repository pin. Each task has its own exit code. Adapted runs cover only the indicated adaptations.",
+        "observation": "Configuration and observations",
+        "passed_run": "Passed",
+        "failed_run": "Failed",
         "unit": "Unit tests",
         "device": "Device",
         "result": "Result",
@@ -167,6 +178,19 @@ def check(scope, tasks, results, lock, compat, suites):
     for path, title in tasks.items():
         if not title.get("zh") or not title.get("en"):
             raise ValueError("task needs both languages: " + path)
+    if "cuda_retest" in results:
+        batch = results["cuda_retest"]
+        if batch.get("upstream_commit") != lock["commit"]:
+            raise ValueError("CUDA retest used a different Diffusers commit")
+        if not re.fullmatch("[0-9a-f]{40}", batch.get("framework_commit", "")):
+            raise ValueError("CUDA retest needs a full Jittor commit")
+        if not batch.get("date") or not batch.get("hardware") or batch.get("device_count") != 1 or not batch.get("runs"):
+            raise ValueError("CUDA retest needs single-GPU evidence")
+        for path, run in batch["runs"].items():
+            if path not in tasks or type(run.get("exit_code")) is not int:
+                raise ValueError("invalid CUDA retest result for " + path)
+            if not all(run.get("scope", {}).get(lang) for lang in LABELS):
+                raise ValueError("missing CUDA retest scope for " + path)
     return by_id
 
 
@@ -274,6 +298,9 @@ def support_page(scope, tasks, results, lock, compat, suites, language):
         title = tasks[path][language]
         cells = [words[case["backends"][device]["status"]] for device in DEVICES]
         lines.append("| [%s](%s) | %s |" % (title, link(lock, path), " | ".join(cells)))
+    if "cuda_retest" in results:
+        page = "validation.en.md" if language == "en" else "validation.md"
+        lines += ["", "[%s](%s#cuda-retest)" % (words["retest"], page)]
     return "\n".join(lines) + "\n"
 
 
@@ -334,6 +361,23 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
             if claim.get("run_id"):
                 lines.append("")
                 lines.append(words["evidence"] % claim["run_id"])
+    # Keep observations from other framework revisions out of the pinned claims.
+    if "cuda_retest" in results:
+        batch = results["cuda_retest"]
+        commit = batch["framework_commit"]
+        lines += ["", '<a id="cuda-retest"></a>', "", "## " + words["retest"], "",
+                  words["retest_note"], "",
+                  "%s · %d × %s · [Jittor `%s`](https://github.com/Jittor/jittor/commit/%s) · Diffusers `%s`"
+                  % (batch["date"], batch["device_count"], batch["hardware"], commit[:12],
+                     commit, batch["upstream_commit"][:12]), "",
+                  "| %s | %s | %s |" % (words["tasks"], words["result"], words["observation"]),
+                  "| --- | --- | --- |"]
+        for path, title in tasks.items():
+            if path in batch["runs"]:
+                run = batch["runs"][path]
+                outcome = words["passed_run" if run["exit_code"] == 0 else "failed_run"]
+                lines.append("| [%s](%s) | %s | %s |" % (
+                    title[language], link(lock, path), outcome, run["scope"][language]))
     return "\n".join(lines) + "\n"
 
 

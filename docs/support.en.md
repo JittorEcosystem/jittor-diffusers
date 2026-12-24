@@ -34,3 +34,5 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Textual inversion](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/textual_inversion) | Verified | Verified | Not applicable | Verified |
 | [Unconditional image generation](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/unconditional_image_generation) | Unverified | Verified | Not applicable | Blocked |
 | [VQGAN](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/vqgan) | Unverified | Verified | Not applicable | Blocked |
+
+[CUDA retest on a separate Jittor revision](validation.en.md#cuda-retest)
