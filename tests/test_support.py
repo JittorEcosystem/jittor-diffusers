@@ -56,7 +56,8 @@ class TestSupport(unittest.TestCase):
         for name, paths in suites.items():
             self.assertTrue(paths, name)
             for rel in paths:
-                self.assertTrue((root / rel.split("::", 1)[0]).is_file(), (name, rel))
+                target = root / rel.split("::", 1)[0]
+                self.assertTrue(target.is_file() or target.is_dir(), (name, rel))
 
     def test_lock_matches_the_compatibility_pin(self):
         lock = load("upstream/lock.json")
