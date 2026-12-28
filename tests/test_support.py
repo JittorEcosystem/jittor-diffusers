@@ -5,6 +5,8 @@ import json
 import pathlib
 import unittest
 
+from tools import support_matrix
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -13,6 +15,30 @@ def load(path):
 
 
 class TestSupport(unittest.TestCase):
+    def test_cuda_retest_does_not_promote_pinned_claims(self):
+        scope, tasks, results, lock, compat, suites = support_matrix.load()
+        pinned = {key: value for key, value in results.items() if key != "cuda_retest"}
+        for lang in ("zh", "en"):
+            def render(data):
+                return support_matrix.support_page(scope, tasks, data, lock, compat, suites, lang)
+
+            with_retest = render(results)
+            self.assertIn("#cuda-retest", with_retest)
+            self.assertEqual([line for line in with_retest.splitlines() if line.startswith("|")],
+                             [line for line in render(pinned).splitlines() if line.startswith("|")])
+            page = support_matrix.validation_page(scope, tasks, results, lock, compat, suites, lang)
+            table = page.split('<a id="cuda-retest"></a>')[1]
+            for path, run in results["cuda_retest"]["runs"].items():
+                outcome = "passed_run" if run["exit_code"] == 0 else "failed_run"
+                self.assertIn("| %s | %s |" % (support_matrix.LABELS[lang][outcome],
+                                              run["scope"][lang]), table)
+
+    def test_cuda_retest_rejects_unrelated_upstream(self):
+        args = support_matrix.load()
+        args[2]["cuda_retest"]["upstream_commit"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "different Diffusers commit"):
+            support_matrix.check(*args)
+
     def test_every_task_is_an_upstream_example(self):
         tasks = load("support/tasks.json")
         lock = load("upstream/lock.json")

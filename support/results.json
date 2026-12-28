@@ -966,5 +966,99 @@
       "recorded_at": "2026-11-19T13:03:52.937986+00:00",
       "scope": "official examples/inference scripts (deprecated import-only stubs for StableDiffusionImg2ImgPipeline and StableDiffusionInpaintPipeline) both execute with exit 0"
     }
+  },
+  "cuda_retest": {
+    "date": "2026-12-24",
+    "framework_commit": "afc36265a2e3ab8ef2d9dc5195317d540d2e5df5",
+    "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "device_count": 1,
+    "driver": "580.178.04",
+    "runs": {
+      "examples/amused": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "官方脚本以 16×16 小模型训练两步，64 个权重张量全部更新。",
+          "en": "Two steps with the upstream script and a tiny 16×16 fixture updated all 64 weight tensors."
+        }
+      },
+      "examples/cogvideo": {
+        "exit_code": 1,
+        "scope": {
+          "zh": "文生视频训练在缩放时混用了 CPU 和 CUDA 张量，小模型和 2B 均失败。小模型图生视频在反向传播时检测到原地修改。",
+          "en": "Text-to-video training mixed CPU and CUDA tensors during resizing on both tiny and 2B checkpoints. Tiny image-to-video training hit an in-place modification during backward."
+        }
+      },
+      "examples/cogview4-control": {
+        "exit_code": 1,
+        "scope": {
+          "zh": "小模型训练在加载 GLM 文本编码器时失败。旋转位置编码的幂运算在 meta 设备检查中触发 AttributeError。",
+          "en": "Tiny training stopped while loading the GLM encoder. The rotary embedding power operation raised AttributeError during a meta device check."
+        }
+      },
+      "examples/cosmos": {
+        "exit_code": 1,
+        "scope": {
+          "zh": "单独运行官方训练时，Qwen2.5-VL 旋转位置编码在 meta 设备检查中触发 AttributeError。附加检查还发现 vector_norm 不接受 dtype 参数。",
+          "en": "The upstream training script hit AttributeError in the meta device check for Qwen2.5-VL rotary embeddings. A separate vector_norm check rejected the dtype argument."
+        }
+      },
+      "examples/cosmos3": {
+        "exit_code": 1,
+        "scope": {
+          "zh": "官方推理入口增加离线小模型选项后，迁移至 CUDA 时仍有 meta 张量没有数据，未生成视频。",
+          "en": "The CLI with a local tiny model registered stopped on a meta tensor without data during CUDA transfer. No video was generated."
+        }
+      },
+      "examples/flux-control": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "官方全参和 LoRA 脚本分别训练两步，重新加载后均在 GPU 上生成 32×32 图像。仅覆盖小模型。",
+          "en": "Both upstream training scripts ran two steps on a tiny model. Full and LoRA weights each produced a 32×32 image on the GPU after reload."
+        }
+      },
+      "examples/kandinsky2_2": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "小模型的官方 prior 和 decoder 脚本各训练两步，分别更新 32 和 184 个张量。两阶段推理输出 32×32 图像。",
+          "en": "The upstream prior and decoder scripts each ran two steps on tiny models, updating 32 and 184 tensors respectively. Two-stage inference produced a 32×32 image."
+        }
+      },
+      "examples/model_search": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "适配版按关键词检索本地 tiny Stable Diffusion 快照，完成文生图、图生图和局部重绘。未测试在线搜索。",
+          "en": "An adapted keyword search selected a local tiny Stable Diffusion snapshot for text-to-image, image-to-image and inpainting. Online search remains untested."
+        }
+      },
+      "examples/profiling": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "适配版使用 32×32 FLUX 小模型，检查潜变量、解码、五次计时和区域编译。编译与即时执行的最大绝对误差为 4.77e-7。",
+          "en": "An adapted 32×32 FLUX fixture covered latents, decoding, five timed runs and regional compilation. The maximum absolute difference from eager execution was 4.77e-7."
+        }
+      },
+      "examples/reinforcement_learning": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "补齐离线权重索引后，适配版使用预训练权重完成 Push-T 和 Hopper 推理。两种引导强度下的 Hopper 各运行三步，均未回退到 CPU。",
+          "en": "With the offline checkpoint index restored, adapted Push-T and Hopper inference used pretrained weights. Hopper ran three steps at each of two guidance settings with zero backend fallbacks."
+        }
+      },
+      "examples/research_projects": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "小模型适配测试覆盖 VAE 编解码及五条两步训练路径，包括 Huber 文生图、DreamBooth、LoRA、多词元文本反演和 DPO。其余项目未测。",
+          "en": "Adapted tiny runs covered a VAE round trip and two steps each of Huber text-to-image, DreamBooth, LoRA, multi-token textual inversion and DPO. Other projects remain untested."
+        }
+      },
+      "examples/server-async": {
+        "exit_code": 0,
+        "scope": {
+          "zh": "适配版使用本地生成的小模型和 DavyMorgan/tiny-sd35-pipe，核验并发请求生成的 PNG、错误响应及清理。未测默认的 SD3.5 Medium。",
+          "en": "An adapted server with a generated fixture and DavyMorgan/tiny-sd35-pipe passed concurrent PNG generation, error response and cleanup checks. The default SD3.5 Medium remains untested."
+        }
+      }
+    }
   }
 }
