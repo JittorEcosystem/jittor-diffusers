@@ -13,6 +13,7 @@ binds it to a case.
 """
 
 import argparse
+import datetime
 import hashlib
 import json
 import pathlib
@@ -20,6 +21,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+RETEST_OUTCOMES = ("passed", "adapted", "partial", "blocked")
 DEVICES = ("cpu", "cuda", "rocm", "ascend")
 STATUSES = ("unverified", "bounded_pass", "partial", "blocked", "not_applicable")
 COLUMNS = ("CPU", "NVIDIA / CUDA", "AMD / ROCm", "Ascend")
@@ -29,11 +31,13 @@ LABELS = {
         "support": "功能与芯片支持",
         "validation": "验证记录",
         "tasks": "任务",
-        "retest": "其他计图版本的 CUDA 复测",
-        "retest_note": "下表按各任务的退出码记录结果，仅覆盖所列配置。适配版通过仅代表相应改动下的表现。支持表仍按仓库固定版本判定。",
+        "retest": "CPU 与 CUDA 复测记录",
+        "retest_note": "各批次只覆盖所列配置。CPU 按单台主机记录，CUDA 按单张显卡记录。部分通过包括同一任务中有成功和失败的路径，或只覆盖部分研究项目。",
         "observation": "运行范围与结果",
-        "passed_run": "通过",
-        "failed_run": "失败",
+        "retest_passed": "复测通过",
+        "retest_adapted": "适配通过",
+        "retest_partial": "部分通过",
+        "retest_blocked": "复测阻塞",
         "unit": "单测",
         "device": "设备",
         "result": "结果",
@@ -43,8 +47,8 @@ LABELS = {
         "partial": "部分验证",
         "blocked": "阻塞",
         "not_applicable": "不适用",
-        "intro": "单测优先；其余按常用核心任务排序。状态只有在绑定当前 pin 的真实执行记录之后才会升级。",
-        "val_intro": "与支持表由同一份范围和证据生成，每项任务有固定章节。",
+        "intro": "带链接的状态显示该任务在对应设备上最近一次复测的结果。点击查看计图版本和测试范围。“适配通过”表示使用了框架补丁或调整过的示例。其余状态沿用仓库固定版本的验证记录。",
+        "val_intro": "各任务的设备表记录仓库固定版本的状态。其他计图版本的 CPU 和 CUDA 复测按日期单独列出。",
         "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。",
         "all_unverified": "全部配置未验证",
         "no_config": "尚未登记配置",
@@ -63,11 +67,13 @@ LABELS = {
         "support": "Feature and hardware support",
         "validation": "Validation",
         "tasks": "Task",
-        "retest": "CUDA retest on a separate Jittor revision",
-        "retest_note": "These results cover only the listed configurations. The support table uses the repository pin. Each task has its own exit code. Adapted runs cover only the indicated adaptations.",
+        "retest": "CPU and CUDA retests",
+        "retest_note": "Each run covers the listed configuration on one CPU host or one GPU. Partial results include mixed outcomes or coverage of only a subset of research projects.",
         "observation": "Configuration and observations",
-        "passed_run": "Passed",
-        "failed_run": "Failed",
+        "retest_passed": "Retest passed",
+        "retest_adapted": "Passed with changes",
+        "retest_partial": "Partial pass",
+        "retest_blocked": "Retest blocked",
         "unit": "Unit tests",
         "device": "Device",
         "result": "Result",
@@ -77,8 +83,8 @@ LABELS = {
         "partial": "Partially verified",
         "blocked": "Blocked",
         "not_applicable": "Not applicable",
-        "intro": "Unit tests first, then the common core tasks. A state is upgraded only after a real run bound to the current pin.",
-        "val_intro": "Rendered from the same scope and evidence as the support table; every task has a fixed section.",
+        "intro": "Linked results show the latest retest for that task and device. Follow a link for the Jittor revision and scope. “Passed with changes” means the run used framework patches or an adapted example. Other cells show results for the repository pin.",
+        "val_intro": "Each task table covers the repository pin. CPU and CUDA retests on other Jittor revisions are listed separately by date.",
         "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.",
         "all_unverified": "All configurations unverified",
         "no_config": "No configuration registered",
@@ -179,19 +185,34 @@ def check(scope, tasks, results, lock, compat, suites):
     for path, title in tasks.items():
         if not title.get("zh") or not title.get("en"):
             raise ValueError("task needs both languages: " + path)
-    if "cuda_retest" in results:
-        batch = results["cuda_retest"]
+    seen = set()
+    for batch in results.get("example_retests", []):
+        device = batch.get("device")
+        if device not in ("cpu", "cuda") or batch.get("device_count") != 1:
+            raise ValueError("retests require one CPU host or one GPU")
         if batch.get("upstream_commit") != lock["commit"]:
-            raise ValueError("CUDA retest used a different Diffusers commit")
+            raise ValueError("retest used a different Diffusers commit")
         if not re.fullmatch("[0-9a-f]{40}", batch.get("framework_commit", "")):
-            raise ValueError("CUDA retest needs a full Jittor commit")
-        if not batch.get("date") or not batch.get("hardware") or batch.get("device_count") != 1 or not batch.get("runs"):
-            raise ValueError("CUDA retest needs single-GPU evidence")
+            raise ValueError("retest needs a full Jittor commit")
+        if not batch.get("hardware") or not batch.get("runs"):
+            raise ValueError("retest needs hardware and runs")
+        date = datetime.date.fromisoformat(batch.get("date", ""))
         for path, run in batch["runs"].items():
-            if path not in tasks or type(run.get("exit_code")) is not int:
-                raise ValueError("invalid CUDA retest result for " + path)
+            key = (date, device, path)
+            if key in seen or path not in tasks or run.get("outcome") not in RETEST_OUTCOMES:
+                raise ValueError("invalid or duplicate retest for " + path)
+            seen.add(key)
+            code = run.get("exit_code")
+            if device == "cpu":
+                hashes = run.get("evidence_sha256", {})
+                if not hashes or not all(re.fullmatch("[0-9a-f]{64}", h) for h in hashes.values()):
+                    raise ValueError("CPU retest needs evidence hashes for " + path)
+            if (device == "cuda" or "exit_code" in run) and type(code) is not int:
+                raise ValueError("missing or invalid retest exit code for " + path)
+            if run["outcome"] in ("passed", "adapted") and code not in (0, None):
+                raise ValueError("invalid retest exit code for " + path)
             if not all(run.get("scope", {}).get(lang) for lang in LABELS):
-                raise ValueError("missing CUDA retest scope for " + path)
+                raise ValueError("missing retest scope for " + path)
     return by_id
 
 
@@ -286,6 +307,10 @@ def unit_cells(results, words):
     return cells
 
 
+def retest_anchor(batch, case):
+    return "retest-%s-%s-%s" % (batch["device"], batch["date"], case["id"])
+
+
 def support_page(scope, tasks, results, lock, compat, suites, language):
     words = LABELS[language]
     lines = ["# " + words["support"], "", "[中文](support.md) · [English](support.en.md)", "",
@@ -294,14 +319,26 @@ def support_page(scope, tasks, results, lock, compat, suites, language):
              "| --- | --- | --- | --- | --- |"]
     lines.append("| [" + words["unit"] + "](testing.md) | " + " | ".join(unit_cells(results, words)) + " |")
     by_example = {case.get("example"): case for case in scope["cases"]}
+    page = "validation.en.md" if language == "en" else "validation.md"
+    latest = {}
+    for batch in sorted(results.get("example_retests", []), key=lambda b: b["date"]):
+        for path, run in batch["runs"].items():
+            label = words["retest_" + run["outcome"]]
+            anchor = retest_anchor(batch, by_example[path])
+            latest[path, batch["device"]] = "[%s](%s#%s)" % (label, page, anchor)
     for path in tasks:
         case = by_example[path]
         title = tasks[path][language]
-        cells = [words[case["backends"][device]["status"]] for device in DEVICES]
+        cells = []
+        for device in DEVICES:
+            status = case["backends"][device]["status"]
+            cell = words[status]
+            if status in ("unverified", "blocked", "partial"):
+                cell = latest.get((path, device), cell)
+            cells.append(cell)
         lines.append("| [%s](%s) | %s |" % (title, link(lock, path), " | ".join(cells)))
-    if "cuda_retest" in results:
-        page = "validation.en.md" if language == "en" else "validation.md"
-        lines += ["", "[%s](%s#cuda-retest)" % (words["retest"], page)]
+    if latest:
+        lines += ["", "[%s](%s#example-retests)" % (words["retest"], page)]
     return "\n".join(lines) + "\n"
 
 
@@ -362,23 +399,27 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
             if claim.get("run_id"):
                 lines.append("")
                 lines.append(words["evidence"] % claim["run_id"])
-    # Keep observations from other framework revisions out of the pinned claims.
-    if "cuda_retest" in results:
-        batch = results["cuda_retest"]
+    batches = results.get("example_retests", [])
+    if batches:
+        lines += ["", '<a id="example-retests"></a>', "", "## " + words["retest"], "",
+                  words["retest_note"]]
+    for batch in sorted(batches, key=lambda b: b["date"], reverse=True):
         commit = batch["framework_commit"]
-        lines += ["", '<a id="cuda-retest"></a>', "", "## " + words["retest"], "",
-                  words["retest_note"], "",
-                  "%s · %d × %s · [Jittor `%s`](https://github.com/Jittor/jittor/commit/%s) · Diffusers `%s`"
-                  % (batch["date"], batch["device_count"], batch["hardware"], commit[:12],
-                     commit, batch["upstream_commit"][:12]), "",
-                  "| %s | %s | %s |" % (words["tasks"], words["result"], words["observation"]),
-                  "| --- | --- | --- |"]
+        if batch.get("anchor"):
+            lines += ["", '<a id="%s"></a>' % batch["anchor"]]
+        lines += ["", "### %s · %s" % (device_label(batch["device"]), batch["date"]), "",
+                  "[Jittor `%s`](https://github.com/Jittor/jittor/commit/%s) · Diffusers `%s`"
+                  % (commit[:12], commit, batch["upstream_commit"][:12]), "",
+                  "| %s | %s | %s | %s |" % (words["tasks"], words["device"], words["result"], words["observation"]),
+                  "| --- | --- | --- | --- |"]
         for path, title in tasks.items():
             if path in batch["runs"]:
                 run = batch["runs"][path]
-                outcome = words["passed_run" if run["exit_code"] == 0 else "failed_run"]
-                lines.append("| [%s](%s) | %s | %s |" % (
-                    title[language], link(lock, path), outcome, run["scope"][language]))
+                anchor = retest_anchor(batch, by_example[path])
+                hardware = run.get("hardware", batch["hardware"])
+                lines.append('| <a id="%s"></a>[%s](%s) | %d × %s | %s | %s |' % (
+                    anchor, title[language], link(lock, path), batch["device_count"], hardware,
+                    words["retest_" + run["outcome"]], run["scope"][language]))
     return "\n".join(lines) + "\n"
 
 

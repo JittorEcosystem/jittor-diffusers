@@ -2,7 +2,7 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Rendered from the same scope and evidence as the support table; every task has a fixed section.
+Each task table covers the repository pin. CPU and CUDA retests on other Jittor revisions are listed separately by date.
 
 [支持范围](support.md) · [测试说明](testing.md)
 
@@ -10,7 +10,7 @@ Rendered from the same scope and evidence as the support table; every task has a
 
 ## Unit tests
 
-Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
+Recorded host: 14 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
@@ -418,25 +418,59 @@ Evidence: `vqgan:cuda` in `support/results.json` (written by `python tools/run_u
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the diffusers stack and official smoke suite (38/38) run; this example needs a large pretrained pipeline and dataset (FLUX/SDXL/SD3/CogVideo/Cosmos, 5-50 GB per checkpoint), and only tiny-sd is available here. The tiny-sd-compatible dreambooth, text_to_image and textual_inversion examples are verified separately. |
 
+<a id="example-retests"></a>
+
+## CPU and CUDA retests
+
+Each run covers the listed configuration on one CPU host or one GPU. Partial results include mixed outcomes or coverage of only a subset of research projects.
+
+### CPU · 2026-12-28
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cpu-2026-12-28-amused"></a>[Amused training](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | 1 × AMD EPYC 9554 | Passed with changes | With Jittor patches for PIL cropping and parameter transfers, two steps of the upstream script updated all 64 weight tensors on a tiny 16×16 model. |
+| <a id="retest-cpu-2026-12-28-cogvideo"></a>[CogVideo](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × AMD EPYC 7763 | Passed with changes | With a patched Jittor build, upstream scripts ran two LoRA steps each for 2B and tiny text-to-video and tiny image-to-video. Each reload produced eight 32×32 frames. |
+| <a id="retest-cpu-2026-12-28-cogview4-control"></a>[CogView4 control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × AMD EPYC 9554 | Passed with changes | With Jittor patches and an adapted training script for CPU placement and short prompt masks, two tiny steps updated all 44 tensors. Reload and repeat inference passed. |
+| <a id="retest-cpu-2026-12-28-cosmos"></a>[Cosmos](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 1 × AMD EPYC 9554 | Passed with changes | With attention and vector norm patches in Jittor, two tiny LoRA steps and evaluation in a separate process produced nine 32×32 frames. |
+| <a id="retest-cpu-2026-12-28-cosmos3"></a>[Cosmos3](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × AMD EPYC 7763 | Passed with changes | The CPU runner called the pipeline directly. Only CLI import was checked. Nano generated nine 384×256 frames from text. Tiny text and image inputs each produced five frames with adjusted VAE scale factors. |
+| <a id="retest-cpu-2026-12-28-flux-control"></a>[Flux control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | 1 × x86-64 CPU | Retest passed | Two steps each with the upstream full and LoRA scripts updated all 66 full tensors and produced 16 nonzero LoRA updates. Both tiny models generated 32×32 images after reload. |
+| <a id="retest-cpu-2026-12-28-kandinsky2-2"></a>[Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 1 × AMD EPYC 9554 | Partial pass | Upstream tiny prior and decoder training ran two steps each. Two-stage inference produced a 32×32 image. Both upstream LoRA scripts still hit incompatible arguments. Separate PEFT runs passed. |
+| <a id="retest-cpu-2026-12-28-model-search"></a>[Model search](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | 1 × AMD EPYC 9554 | Passed with changes | Adapted offline search selected a local tiny model for text-to-image, image-to-image and inpainting. Each produced a 64×64 image. Online search remains untested. |
+| <a id="retest-cpu-2026-12-28-profiling"></a>[Profiling](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/profiling) | 1 × AMD EPYC 9554 | Passed with changes | Adapted tiny FLUX runs covered latent tracing, decoding, five timed runs and regional replay. The maximum absolute difference from eager execution was 4.77e-7. |
+| <a id="retest-cpu-2026-12-28-reinforcement-learning"></a>[Reinforcement learning](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/reinforcement_learning) | 1 × AMD EPYC 9554 | Passed with changes | Adapted inference used pretrained Push-T and Hopper weights. Hopper ran three steps with and without guidance. Training and long rollouts remain untested. |
+| <a id="retest-cpu-2026-12-28-research-projects"></a>[Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × AMD EPYC 9554 | Partial pass | Adapted tiny runs covered a VAE round trip and two steps each of Huber text-to-image, DreamBooth, LoRA, multi-token textual inversion and DPO. Of 44 entry points, 18 failed the help command check. |
+| <a id="retest-cpu-2026-12-28-server-async"></a>[Async server](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server-async) | 1 × AMD EPYC 9554 | Passed with changes | The adapted server handled two concurrent requests per tiny SD3 and SD3.5 model, returned distinct 32×32 PNGs and passed error response and cleanup checks. |
+
+### NVIDIA / CUDA · 2026-12-28
+
+[Jittor `21bca8338213`](https://github.com/Jittor/jittor/commit/21bca83382130f88460de21ec8d7ca247475d5b7) · Diffusers `e84bda1c0005`
+
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-28-cogvideo"></a>[CogVideo](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × NVIDIA GeForce RTX 4090 | Partial pass | Tiny image-to-video training followed by inference and 2B base inference each produced eight frames. Tiny and 2B text-to-video training still mixed CPU and CUDA tensors during bilinear resizing. |
+| <a id="retest-cuda-2026-12-28-cogview4-control"></a>[CogView4 control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × NVIDIA GeForce RTX 4090 | Partial pass | The upstream script updated all 44 tensors in two steps with aligned inputs. A short prompt failed with a mask length of 4 instead of 16. A patched script passed. |
+| <a id="retest-cuda-2026-12-28-cosmos"></a>[Cosmos](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 1 × NVIDIA GeForce RTX 4090 | Retest passed | Upstream tiny LoRA training and evaluation after reload produced nine 32×32 frames. All 20 B or up-projection matrices were nonzero. |
+| <a id="retest-cuda-2026-12-28-cosmos3"></a>[Cosmos3](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × NVIDIA GeForce RTX 4090 | Retest blocked | The offline tiny pipeline still encountered a meta tensor without data during CUDA transfer. No video was generated. |
+
 <a id="cuda-retest"></a>
 
-## CUDA retest on a separate Jittor revision
+### NVIDIA / CUDA · 2026-12-24
 
-These results cover only the listed configurations. The support table uses the repository pin. Each task has its own exit code. Adapted runs cover only the indicated adaptations.
+[Jittor `afc36265a2e3`](https://github.com/Jittor/jittor/commit/afc36265a2e3ab8ef2d9dc5195317d540d2e5df5) · Diffusers `e84bda1c0005`
 
-2026-12-24 · 1 × NVIDIA GeForce RTX 4090 · [Jittor `afc36265a2e3`](https://github.com/Jittor/jittor/commit/afc36265a2e3ab8ef2d9dc5195317d540d2e5df5) · Diffusers `e84bda1c0005`
-
-| Task | Result | Configuration and observations |
-| --- | --- | --- |
-| [Amused training](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | Passed | Two steps with the upstream script and a tiny 16×16 fixture updated all 64 weight tensors. |
-| [CogVideo](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | Failed | Text-to-video training mixed CPU and CUDA tensors during resizing on both tiny and 2B checkpoints. Tiny image-to-video training hit an in-place modification during backward. |
-| [CogView4 control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | Failed | Tiny training stopped while loading the GLM encoder. The rotary embedding power operation raised AttributeError during a meta device check. |
-| [Cosmos](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | Failed | The upstream training script hit AttributeError in the meta device check for Qwen2.5-VL rotary embeddings. A separate vector_norm check rejected the dtype argument. |
-| [Cosmos3](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | Failed | The CLI with a local tiny model registered stopped on a meta tensor without data during CUDA transfer. No video was generated. |
-| [Flux control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | Passed | Both upstream training scripts ran two steps on a tiny model. Full and LoRA weights each produced a 32×32 image on the GPU after reload. |
-| [Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | Passed | The upstream prior and decoder scripts each ran two steps on tiny models, updating 32 and 184 tensors respectively. Two-stage inference produced a 32×32 image. |
-| [Model search](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | Passed | An adapted keyword search selected a local tiny Stable Diffusion snapshot for text-to-image, image-to-image and inpainting. Online search remains untested. |
-| [Profiling](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/profiling) | Passed | An adapted 32×32 FLUX fixture covered latents, decoding, five timed runs and regional compilation. The maximum absolute difference from eager execution was 4.77e-7. |
-| [Reinforcement learning](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/reinforcement_learning) | Passed | With the offline checkpoint index restored, adapted Push-T and Hopper inference used pretrained weights. Hopper ran three steps at each of two guidance settings with zero backend fallbacks. |
-| [Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | Passed | Adapted tiny runs covered a VAE round trip and two steps each of Huber text-to-image, DreamBooth, LoRA, multi-token textual inversion and DPO. Other projects remain untested. |
-| [Async server](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server-async) | Passed | An adapted server with a generated fixture and DavyMorgan/tiny-sd35-pipe passed concurrent PNG generation, error response and cleanup checks. The default SD3.5 Medium remains untested. |
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-24-amused"></a>[Amused training](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | 1 × NVIDIA GeForce RTX 4090 | Retest passed | Two steps with the upstream script and a tiny 16×16 fixture updated all 64 weight tensors. |
+| <a id="retest-cuda-2026-12-24-cogvideo"></a>[CogVideo](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × NVIDIA GeForce RTX 4090 | Retest blocked | Text-to-video training mixed CPU and CUDA tensors during resizing on both tiny and 2B checkpoints. Tiny image-to-video training hit an in-place modification during backward. |
+| <a id="retest-cuda-2026-12-24-cogview4-control"></a>[CogView4 control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × NVIDIA GeForce RTX 4090 | Retest blocked | Tiny training stopped while loading the GLM encoder. The rotary embedding power operation raised AttributeError during a meta device check. |
+| <a id="retest-cuda-2026-12-24-cosmos"></a>[Cosmos](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 1 × NVIDIA GeForce RTX 4090 | Retest blocked | The upstream training script hit AttributeError in the meta device check for Qwen2.5-VL rotary embeddings. A separate vector_norm check rejected the dtype argument. |
+| <a id="retest-cuda-2026-12-24-cosmos3"></a>[Cosmos3](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × NVIDIA GeForce RTX 4090 | Retest blocked | The CLI with a local tiny model registered stopped on a meta tensor without data during CUDA transfer. No video was generated. |
+| <a id="retest-cuda-2026-12-24-flux-control"></a>[Flux control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | 1 × NVIDIA GeForce RTX 4090 | Retest passed | Both upstream training scripts ran two steps on a tiny model. Full and LoRA weights each produced a 32×32 image on the GPU after reload. |
+| <a id="retest-cuda-2026-12-24-kandinsky2-2"></a>[Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 1 × NVIDIA GeForce RTX 4090 | Retest passed | The upstream prior and decoder scripts each ran two steps on tiny models, updating 32 and 184 tensors respectively. Two-stage inference produced a 32×32 image. |
+| <a id="retest-cuda-2026-12-24-model-search"></a>[Model search](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | An adapted keyword search selected a local tiny Stable Diffusion snapshot for text-to-image, image-to-image and inpainting. Online search remains untested. |
+| <a id="retest-cuda-2026-12-24-profiling"></a>[Profiling](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/profiling) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | An adapted 32×32 FLUX fixture covered latents, decoding, five timed runs and regional compilation. The maximum absolute difference from eager execution was 4.77e-7. |
+| <a id="retest-cuda-2026-12-24-reinforcement-learning"></a>[Reinforcement learning](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/reinforcement_learning) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | With the offline checkpoint index restored, adapted Push-T and Hopper inference used pretrained weights. Hopper ran three steps at each of two guidance settings with zero backend fallbacks. |
+| <a id="retest-cuda-2026-12-24-research-projects"></a>[Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | Partial pass | Adapted tiny runs covered a VAE round trip and two steps each of Huber text-to-image, DreamBooth, LoRA, multi-token textual inversion and DPO. Other projects remain untested. |
+| <a id="retest-cuda-2026-12-24-server-async"></a>[Async server](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server-async) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | An adapted server with a generated fixture and DavyMorgan/tiny-sd35-pipe passed concurrent PNG generation, error response and cleanup checks. The default SD3.5 Medium remains untested. |
