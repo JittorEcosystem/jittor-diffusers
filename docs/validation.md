@@ -424,6 +424,35 @@
 
 各批次只覆盖所列配置。CPU 按单台主机记录，CUDA 按单张显卡记录。部分通过包括同一任务中有成功和失败的路径，或只覆盖部分研究项目。
 
+### CPU · 2026-12-29
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cpu-2026-12-29-advanced-diffusion-training"></a>[高级扩散训练](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/advanced_diffusion_training) | 1 × AMD EPYC 9554 | 复测通过 | SD 1.5 的高级 DreamBooth LoRA 脚本用小模型训练两步，参数有更新。 |
+| <a id="retest-cpu-2026-12-29-community"></a>[社区示例](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/community) | 1 × AMD EPYC 9554 | 复测通过 | 小型 StableDiffusionMegaPipeline 完成两步文生图，输出 64×64 图像。仅覆盖这一条社区管线。 |
+| <a id="retest-cpu-2026-12-29-consistency-distillation"></a>[一致性蒸馏](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/consistency_distillation) | 1 × AMD EPYC 9554 | 部分通过 | 小型 SDXL LCM LoRA 使用中心裁剪训练两步并更新参数。随机裁剪仍因 PIL 图像不支持下标访问而失败。 |
+| <a id="retest-cpu-2026-12-29-controlnet"></a>[ControlNet](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/controlnet) | 1 × AMD EPYC 9554 | 复测通过 | 小型 ControlNet 用配对图像训练两步，参数有更新并保存了权重。 |
+| <a id="retest-cpu-2026-12-29-custom-diffusion"></a>[自定义扩散](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/custom_diffusion) | 1 × AMD EPYC 9554 | 复测通过 | 小模型训练两步，保存了自定义注意力权重和新增词元的嵌入。 |
+| <a id="retest-cpu-2026-12-29-discrete-diffusion"></a>[离散扩散](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/discrete_diffusion) | 1 × AMD EPYC 9554 | 复测通过 | LLaDA2 脚本使用随机初始化的小型 Qwen2 和模拟数据训练两步，参数有更新。 |
+| <a id="retest-cpu-2026-12-29-inference"></a>[推理](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference) | 1 × AMD EPYC 9554 | 复测通过 | 使用示例入口提供的管线和小模型，图生图和局部重绘各生成一张 64×64 图像。 |
+| <a id="retest-cpu-2026-12-29-instruct-pix2pix"></a>[InstructPix2Pix](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/instruct_pix2pix) | 1 × AMD EPYC 9554 | 复测通过 | 小模型用配对图像和编辑指令训练两步，参数有更新并保存了模型。 |
+| <a id="retest-cpu-2026-12-29-kandinsky2-2"></a>[Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 1 × AMD EPYC 9554 | 适配通过 | 两个官方 LoRA 脚本改用 PEFT，Prior 和 Decoder 小模型各训练两步。独立进程回读的 56 个张量全部一致，两阶段推理生成 32×32 图像。 |
+| <a id="retest-cpu-2026-12-29-research-projects"></a>[研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × AMD EPYC 9554 | 部分通过 | 小模型完成 11 条两步训练、VAE 编解码及 27 项组件检查。44 个入口均通过帮助命令检查。3 条 ONNX Runtime 示例和 BF16 文本反演改用计图运行，未验证原生 ONNX Runtime、IPEX 等后端。 |
+| <a id="retest-cpu-2026-12-29-server"></a>[服务端](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server) | 1 × AMD EPYC 9554 | 适配通过 | 服务端增加 CPU 分支后，FastAPI 测试客户端用小型 SD3 生成并下载了 32×32 图像。 |
+| <a id="retest-cpu-2026-12-29-t2i-adapter"></a>[T2I-Adapter](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/t2i_adapter) | 1 × AMD EPYC 9554 | 适配通过 | 将小型适配器的下采样倍率调整为 4 以匹配小型 SDXL，训练两步并更新参数。 |
+| <a id="retest-cpu-2026-12-29-unconditional-image-generation"></a>[无条件图像生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/unconditional_image_generation) | 1 × AMD EPYC 9554 | 复测通过 | 小型 UNet 完成两步训练和采样，保存了模型权重。 |
+| <a id="retest-cpu-2026-12-29-vqgan"></a>[VQGAN](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/vqgan) | 1 × AMD EPYC 9554 | 适配通过 | 小型生成器和判别器各更新一次，判别器的 14 个张量回读一致。离线测试使用冻结的随机初始化 ResNet18 提取特征，未覆盖默认的预训练 VGG19。 |
+
+### NVIDIA / CUDA · 2026-12-29
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-29-research-projects"></a>[研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | 部分通过 | 显式选择 CUDA 后，小模型完成 10 条两步训练及 VAE 编解码。44 个入口均通过帮助命令检查。27 项组件检查分次通过。GLIGEN 在独立同步进程中通过，异步非法内存访问仍未解决。PixArt 改用等价的 GELU 近似公式。未覆盖全部后端训练。 |
+
 ### CPU · 2026-12-28
 
 [Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
