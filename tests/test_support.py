@@ -47,15 +47,16 @@ class TestSupport(unittest.TestCase):
                     label = support_matrix.LABELS[lang]["retest_" + run["outcome"]]
                     self.assertIn("| %s | %s |" % (label, run["scope"][lang]), evidence)
 
-    def test_latest_results_keep_mixed_outcomes_visible(self):
+    def test_latest_retests_preserve_device_and_revision_scope(self):
         page = support_matrix.support_page(*support_matrix.load(), "zh")
         rows = {line.split("examples/")[1].split(")")[0]: line for line in page.splitlines()
                 if line.startswith("| [") and "examples/" in line}
         self.assertIn("[适配通过](validation.md#retest-cpu-2026-12-28-cogvideo)", rows["cogvideo"])
-        for path in ("cogvideo", "cogview4-control"):
-            self.assertIn("[部分通过](validation.md#retest-cuda-2026-12-28-", rows[path])
+        for path in ("cogvideo", "cogview4-control", "cosmos3"):
+            self.assertIn("[适配通过](validation.md#retest-cuda-2026-12-29-" + path + ")", rows[path])
         self.assertIn("[复测通过](validation.md#retest-cuda-2026-12-28-", rows["cosmos"])
-        self.assertIn("[复测阻塞](validation.md#retest-cuda-2026-12-28-", rows["cosmos3"])
+        self.assertIn("[部分通过](validation.md#retest-cuda-2026-12-29-", rows["research_projects"])
+        self.assertIn("[部分通过](validation.md#retest-cpu-2026-12-29-", rows["consistency_distillation"])
         self.assertIn("[复测通过](validation.md#retest-cuda-2026-12-24-", rows["amused"])
 
     def test_retest_rejects_unrelated_upstream(self):

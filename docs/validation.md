@@ -453,6 +453,16 @@
 | --- | --- | --- | --- |
 | <a id="retest-cuda-2026-12-29-research-projects"></a>[研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | 部分通过 | 显式选择 CUDA 后，小模型完成 10 条两步训练及 VAE 编解码。44 个入口均通过帮助命令检查。27 项组件检查分次通过。GLIGEN 在独立同步进程中通过，异步非法内存访问仍未解决。PixArt 改用等价的 GELU 近似公式。未覆盖全部后端训练。 |
 
+### NVIDIA / CUDA · 2026-12-29
+
+[Jittor `21bca8338213`](https://github.com/Jittor/jittor/commit/21bca83382130f88460de21ec8d7ca247475d5b7) · Diffusers `e84bda1c0005`
+
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-29-cogvideo"></a>[CogVideo 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 缩放前将视频帧移至训练设备。2B 和小模型文生视频、小模型图生视频均完成两步 LoRA 训练，重载后各生成 8 帧。2B 基础推理首次失败，切换节点并关闭异步执行后生成 8 帧 192×128 视频。 |
+| <a id="retest-cuda-2026-12-29-cogview4-control"></a>[CogView4 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 原脚本在短提示词下复现掩码长度冲突。按编码长度补齐掩码后，小模型在短提示词和长度对齐的输入下各训练两步，分别更新全部 44 个张量。未测 6B。 |
+| <a id="retest-cuda-2026-12-29-cosmos3"></a>[Cosmos3 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 仅对音频分词器关闭低内存加载。离线小模型的命令行、文生视频和图生视频各输出 5 帧 32×32 视频，后两项按小模型调整 VAE 倍率。未测 Nano。 |
+
 ### CPU · 2026-12-28
 
 [Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`

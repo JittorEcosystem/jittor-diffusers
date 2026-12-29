@@ -453,6 +453,16 @@ Each run covers the listed configuration on one CPU host or one GPU. Partial res
 | --- | --- | --- | --- |
 | <a id="retest-cuda-2026-12-29-research-projects"></a>[Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | Partial pass | With CUDA selected explicitly, tiny models completed 10 two-step training runs and a VAE round trip. All 44 help commands passed. The 27 component checks passed across separate runs. GLIGEN passed in a synchronous process, with the asynchronous illegal memory access unresolved. PixArt used an equivalent GELU approximation. Full training across all backends remains unverified. |
 
+### NVIDIA / CUDA · 2026-12-29
+
+[Jittor `21bca8338213`](https://github.com/Jittor/jittor/commit/21bca83382130f88460de21ec8d7ca247475d5b7) · Diffusers `e84bda1c0005`
+
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-29-cogvideo"></a>[CogVideo](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | Frames moved to the training device before resizing. Both 2B and tiny text-to-video runs and the tiny image-to-video run trained LoRA for two steps and generated eight frames each after reloading. Initial 2B base inference failed. A synchronous retry on another node produced eight 192×128 frames. |
+| <a id="retest-cuda-2026-12-29-cogview4-control"></a>[CogView4 control](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | Short prompts reproduced the mask length mismatch in the original script. After padding masks to the encoded length, the tiny model trained for two steps each on short and length-aligned prompts. Both runs updated all 44 tensors. The 6B model was untested. |
+| <a id="retest-cuda-2026-12-29-cosmos3"></a>[Cosmos3](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | Low-memory loading was disabled only for the audio tokenizer. The offline tiny model produced five 32×32 frames each in CLI, text-to-video and image-to-video runs. The latter two adjusted the VAE scale for the tiny model. Nano was untested. |
+
 ### CPU · 2026-12-28
 
 [Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
