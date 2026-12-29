@@ -15,28 +15,60 @@ def load(path):
 
 
 class TestSupport(unittest.TestCase):
-    def test_cuda_retest_does_not_promote_pinned_claims(self):
+    def test_retests_link_to_evidence_without_promoting_pinned_claims(self):
         scope, tasks, results, lock, compat, suites = support_matrix.load()
-        pinned = {key: value for key, value in results.items() if key != "cuda_retest"}
-        for lang in ("zh", "en"):
+        pinned = {key: value for key, value in results.items() if key != "example_retests"}
+        for lang, page in (("zh", "validation.md"), ("en", "validation.en.md")):
             def render(data):
                 return support_matrix.support_page(scope, tasks, data, lock, compat, suites, lang)
 
-            with_retest = render(results)
-            self.assertIn("#cuda-retest", with_retest)
-            self.assertEqual([line for line in with_retest.splitlines() if line.startswith("|")],
-                             [line for line in render(pinned).splitlines() if line.startswith("|")])
-            page = support_matrix.validation_page(scope, tasks, results, lock, compat, suites, lang)
-            table = page.split('<a id="cuda-retest"></a>')[1]
-            for path, run in results["cuda_retest"]["runs"].items():
-                outcome = "passed_run" if run["exit_code"] == 0 else "failed_run"
-                self.assertIn("| %s | %s |" % (support_matrix.LABELS[lang][outcome],
-                                              run["scope"][lang]), table)
+            def validation(data):
+                return support_matrix.validation_page(scope, tasks, data, lock, compat, suites, lang)
 
-    def test_cuda_retest_rejects_unrelated_upstream(self):
+            matrix = render(results)
+            evidence = validation(results)
+            self.assertIn('<a id="cuda-retest"></a>', evidence)
+            self.assertEqual(evidence.split('<a id="example-retests"></a>')[0].strip(),
+                             validation(pinned).strip())
+            self.assertEqual(matrix, render(dict(results, example_retests=results["example_retests"][::-1])))
+            original = [row for row in render(pinned).splitlines() if row.startswith("| [")]
+            current = [row for row in matrix.splitlines() if row.startswith("| [")]
+            self.assertEqual(len(current), len(tasks) + 1)
+            self.assertEqual(current[0], original[0])
+            for before, after in zip(original[1:], current[1:]):
+                for i, (old, new) in enumerate(zip(before.split("|"), after.split("|"))):
+                    if old != new:
+                        self.assertIn(i, (2, 3))
+                        self.assertIn(page + "#retest-", new)
+                        anchor = new.split("#")[1].split(")")[0]
+                        self.assertEqual(evidence.count('<a id="%s"></a>' % anchor), 1)
+            for batch in results["example_retests"]:
+                for run in batch["runs"].values():
+                    label = support_matrix.LABELS[lang]["retest_" + run["outcome"]]
+                    self.assertIn("| %s | %s |" % (label, run["scope"][lang]), evidence)
+
+    def test_latest_results_keep_mixed_outcomes_visible(self):
+        page = support_matrix.support_page(*support_matrix.load(), "zh")
+        rows = {line.split("examples/")[1].split(")")[0]: line for line in page.splitlines()
+                if line.startswith("| [") and "examples/" in line}
+        self.assertIn("[适配通过](validation.md#retest-cpu-2026-12-28-cogvideo)", rows["cogvideo"])
+        for path in ("cogvideo", "cogview4-control"):
+            self.assertIn("[部分通过](validation.md#retest-cuda-2026-12-28-", rows[path])
+        self.assertIn("[复测通过](validation.md#retest-cuda-2026-12-28-", rows["cosmos"])
+        self.assertIn("[复测阻塞](validation.md#retest-cuda-2026-12-28-", rows["cosmos3"])
+        self.assertIn("[复测通过](validation.md#retest-cuda-2026-12-24-", rows["amused"])
+
+    def test_retest_rejects_unrelated_upstream(self):
         args = support_matrix.load()
-        args[2]["cuda_retest"]["upstream_commit"] = "0" * 40
+        args[2]["example_retests"][0]["upstream_commit"] = "0" * 40
         with self.assertRaisesRegex(ValueError, "different Diffusers commit"):
+            support_matrix.check(*args)
+
+    def test_failed_run_cannot_be_marked_passed(self):
+        args = support_matrix.load()
+        run = args[2]["example_retests"][0]["runs"]["examples/cogvideo"]
+        run["outcome"] = "passed"
+        with self.assertRaisesRegex(ValueError, "exit code"):
             support_matrix.check(*args)
 
     def test_every_task_is_an_upstream_example(self):

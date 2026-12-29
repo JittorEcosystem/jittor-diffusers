@@ -2,7 +2,7 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-与支持表由同一份范围和证据生成，每项任务有固定章节。
+各任务的设备表记录仓库固定版本的状态。其他计图版本的 CPU 和 CUDA 复测按日期单独列出。
 
 [支持范围](support.md) · [测试说明](testing.md)
 
@@ -10,7 +10,7 @@
 
 ## 单测
 
-已记录 host：10 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。
+已记录 host：14 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。
 
 | 设备 | 结果 |
 | --- | --- |
@@ -418,25 +418,59 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：diffusers 依赖与官方 smoke 套件（38/38）可运行；该示例需要大型预训练管线与数据集（FLUX/SDXL/SD3/CogVideo/Cosmos 等，单个权重 5-50 GB），本机只具备 tiny-sd。tiny-sd 可运行的 dreambooth、text_to_image、textual_inversion 已单独验证。 |
 
+<a id="example-retests"></a>
+
+## CPU 与 CUDA 复测记录
+
+各批次只覆盖所列配置。CPU 按单台主机记录，CUDA 按单张显卡记录。部分通过包括同一任务中有成功和失败的路径，或只覆盖部分研究项目。
+
+### CPU · 2026-12-28
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cpu-2026-12-28-amused"></a>[Amused 模型训练](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | 1 × AMD EPYC 9554 | 适配通过 | 计图加装 PIL 裁剪和参数迁移补丁。官方脚本用 16×16 小模型训练两步，64 个权重张量全部更新。 |
+| <a id="retest-cpu-2026-12-28-cogvideo"></a>[CogVideo 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × AMD EPYC 7763 | 适配通过 | 使用带兼容性补丁的计图。官方脚本完成 2B 和小模型文生视频、小模型图生视频 LoRA 训练，各两步。重载后各生成 8 帧 32×32 视频。 |
+| <a id="retest-cpu-2026-12-28-cogview4-control"></a>[CogView4 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × AMD EPYC 9554 | 适配通过 | 使用带补丁的计图，训练脚本改用 CPU 并对齐短提示词掩码。小模型训练两步，44 个张量全部更新，重载与重复推理通过。 |
+| <a id="retest-cpu-2026-12-28-cosmos"></a>[Cosmos 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 1 × AMD EPYC 9554 | 适配通过 | 计图加装注意力和向量范数补丁。小模型完成两步 LoRA 训练和独立进程评估，输出 9 帧 32×32 视频。 |
+| <a id="retest-cpu-2026-12-28-cosmos3"></a>[Cosmos3 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × AMD EPYC 7763 | 适配通过 | 直接调用 CPU 管线，官方命令行仅检查导入。Nano 文生视频输出 9 帧 384×256 视频。调整小模型 VAE 倍率后，文生视频和图生视频各输出 5 帧。 |
+| <a id="retest-cpu-2026-12-28-flux-control"></a>[Flux 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | 1 × x86-64 CPU | 复测通过 | 小模型官方全参和 LoRA 脚本各训练两步。66 个全参张量均更新，16 组 LoRA 增量均非零，重载后各输出 32×32 图像。 |
+| <a id="retest-cpu-2026-12-28-kandinsky2-2"></a>[Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 1 × AMD EPYC 9554 | 部分通过 | 官方 prior 和 decoder 小模型各训练两步，两阶段推理输出 32×32 图像。两个官方 LoRA 脚本仍有参数不兼容问题，独立 PEFT 入口通过。 |
+| <a id="retest-cpu-2026-12-28-model-search"></a>[模型搜索](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | 1 × AMD EPYC 9554 | 适配通过 | 离线检索本地小模型，文生图、图生图和局部重绘均生成 64×64 图像。未测在线检索。 |
+| <a id="retest-cpu-2026-12-28-profiling"></a>[性能分析](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/profiling) | 1 × AMD EPYC 9554 | 适配通过 | 适配版 FLUX 小模型完成潜变量采集、解码、五次计时和区域回放。回放与即时执行最大绝对误差为 4.77e-7。 |
+| <a id="retest-cpu-2026-12-28-reinforcement-learning"></a>[强化学习](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/reinforcement_learning) | 1 × AMD EPYC 9554 | 适配通过 | 适配版使用预训练权重完成 Push-T 推理。Hopper 有引导和无引导各运行三步，未测训练或长程评估。 |
+| <a id="retest-cpu-2026-12-28-research-projects"></a>[研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × AMD EPYC 9554 | 部分通过 | 适配版完成 VAE 编解码和五条两步训练路径，包括 Huber 文生图、DreamBooth、LoRA、多词元文本反演和 DPO。44 个入口中仍有 18 个未通过帮助命令检查。 |
+| <a id="retest-cpu-2026-12-28-server-async"></a>[异步服务端](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server-async) | 1 × AMD EPYC 9554 | 适配通过 | 适配版使用 SD3 和 SD3.5 小模型，各处理两条并发请求，生成不同的 32×32 PNG，并检查错误响应和请求清理。 |
+
+### NVIDIA / CUDA · 2026-12-28
+
+[Jittor `21bca8338213`](https://github.com/Jittor/jittor/commit/21bca83382130f88460de21ec8d7ca247475d5b7) · Diffusers `e84bda1c0005`
+
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-28-cogvideo"></a>[CogVideo 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × NVIDIA GeForce RTX 4090 | 部分通过 | 小模型图生视频训练和 2B 基础推理均生成 8 帧。小模型和 2B 文生视频训练在双线性缩放时仍混用 CPU 与 CUDA 张量。 |
+| <a id="retest-cuda-2026-12-28-cogview4-control"></a>[CogView4 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × NVIDIA GeForce RTX 4090 | 部分通过 | 官方脚本在提示词长度对齐时训练两步，44 个张量全部更新。短提示词的掩码长度为 4，目标长度为 16，原脚本失败。修正示例副本后通过。 |
+| <a id="retest-cuda-2026-12-28-cosmos"></a>[Cosmos 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 1 × NVIDIA GeForce RTX 4090 | 复测通过 | 官方脚本完成小模型 LoRA 训练和重载评估，20 个 B 或上投影矩阵均非零，生成 9 帧 32×32 视频。 |
+| <a id="retest-cuda-2026-12-28-cosmos3"></a>[Cosmos3 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × NVIDIA GeForce RTX 4090 | 复测阻塞 | 离线小模型在迁移到 CUDA 时仍有 meta 张量缺少数据，未生成视频。 |
+
 <a id="cuda-retest"></a>
 
-## 其他计图版本的 CUDA 复测
+### NVIDIA / CUDA · 2026-12-24
 
-下表按各任务的退出码记录结果，仅覆盖所列配置。适配版通过仅代表相应改动下的表现。支持表仍按仓库固定版本判定。
+[Jittor `afc36265a2e3`](https://github.com/Jittor/jittor/commit/afc36265a2e3ab8ef2d9dc5195317d540d2e5df5) · Diffusers `e84bda1c0005`
 
-2026-12-24 · 1 × NVIDIA GeForce RTX 4090 · [Jittor `afc36265a2e3`](https://github.com/Jittor/jittor/commit/afc36265a2e3ab8ef2d9dc5195317d540d2e5df5) · Diffusers `e84bda1c0005`
-
-| 任务 | 结果 | 运行范围与结果 |
-| --- | --- | --- |
-| [Amused 模型训练](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | 通过 | 官方脚本以 16×16 小模型训练两步，64 个权重张量全部更新。 |
-| [CogVideo 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 失败 | 文生视频训练在缩放时混用了 CPU 和 CUDA 张量，小模型和 2B 均失败。小模型图生视频在反向传播时检测到原地修改。 |
-| [CogView4 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 失败 | 小模型训练在加载 GLM 文本编码器时失败。旋转位置编码的幂运算在 meta 设备检查中触发 AttributeError。 |
-| [Cosmos 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 失败 | 单独运行官方训练时，Qwen2.5-VL 旋转位置编码在 meta 设备检查中触发 AttributeError。附加检查还发现 vector_norm 不接受 dtype 参数。 |
-| [Cosmos3 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 失败 | 官方推理入口增加离线小模型选项后，迁移至 CUDA 时仍有 meta 张量没有数据，未生成视频。 |
-| [Flux 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | 通过 | 官方全参和 LoRA 脚本分别训练两步，重新加载后均在 GPU 上生成 32×32 图像。仅覆盖小模型。 |
-| [Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 通过 | 小模型的官方 prior 和 decoder 脚本各训练两步，分别更新 32 和 184 个张量。两阶段推理输出 32×32 图像。 |
-| [模型搜索](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | 通过 | 适配版按关键词检索本地 tiny Stable Diffusion 快照，完成文生图、图生图和局部重绘。未测试在线搜索。 |
-| [性能分析](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/profiling) | 通过 | 适配版使用 32×32 FLUX 小模型，检查潜变量、解码、五次计时和区域编译。编译与即时执行的最大绝对误差为 4.77e-7。 |
-| [强化学习](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/reinforcement_learning) | 通过 | 补齐离线权重索引后，适配版使用预训练权重完成 Push-T 和 Hopper 推理。两种引导强度下的 Hopper 各运行三步，均未回退到 CPU。 |
-| [研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 通过 | 小模型适配测试覆盖 VAE 编解码及五条两步训练路径，包括 Huber 文生图、DreamBooth、LoRA、多词元文本反演和 DPO。其余项目未测。 |
-| [异步服务端](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server-async) | 通过 | 适配版使用本地生成的小模型和 DavyMorgan/tiny-sd35-pipe，核验并发请求生成的 PNG、错误响应及清理。未测默认的 SD3.5 Medium。 |
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-24-amused"></a>[Amused 模型训练](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/amused) | 1 × NVIDIA GeForce RTX 4090 | 复测通过 | 官方脚本以 16×16 小模型训练两步，64 个权重张量全部更新。 |
+| <a id="retest-cuda-2026-12-24-cogvideo"></a>[CogVideo 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogvideo) | 1 × NVIDIA GeForce RTX 4090 | 复测阻塞 | 文生视频训练在缩放时混用了 CPU 和 CUDA 张量，小模型和 2B 均失败。小模型图生视频在反向传播时检测到原地修改。 |
+| <a id="retest-cuda-2026-12-24-cogview4-control"></a>[CogView4 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cogview4-control) | 1 × NVIDIA GeForce RTX 4090 | 复测阻塞 | 小模型训练在加载 GLM 文本编码器时失败。旋转位置编码的幂运算在 meta 设备检查中触发 AttributeError。 |
+| <a id="retest-cuda-2026-12-24-cosmos"></a>[Cosmos 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos) | 1 × NVIDIA GeForce RTX 4090 | 复测阻塞 | 单独运行官方训练时，Qwen2.5-VL 旋转位置编码在 meta 设备检查中触发 AttributeError。附加检查还发现 vector_norm 不接受 dtype 参数。 |
+| <a id="retest-cuda-2026-12-24-cosmos3"></a>[Cosmos3 视频生成](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/cosmos3) | 1 × NVIDIA GeForce RTX 4090 | 复测阻塞 | 官方推理入口增加离线小模型选项后，迁移至 CUDA 时仍有 meta 张量没有数据，未生成视频。 |
+| <a id="retest-cuda-2026-12-24-flux-control"></a>[Flux 控制](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/flux-control) | 1 × NVIDIA GeForce RTX 4090 | 复测通过 | 官方全参和 LoRA 脚本分别训练两步，重新加载后均在 GPU 上生成 32×32 图像。仅覆盖小模型。 |
+| <a id="retest-cuda-2026-12-24-kandinsky2-2"></a>[Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 1 × NVIDIA GeForce RTX 4090 | 复测通过 | 小模型的官方 prior 和 decoder 脚本各训练两步，分别更新 32 和 184 个张量。两阶段推理输出 32×32 图像。 |
+| <a id="retest-cuda-2026-12-24-model-search"></a>[模型搜索](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/model_search) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 适配版按关键词检索本地 tiny Stable Diffusion 快照，完成文生图、图生图和局部重绘。未测试在线搜索。 |
+| <a id="retest-cuda-2026-12-24-profiling"></a>[性能分析](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/profiling) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 适配版使用 32×32 FLUX 小模型，检查潜变量、解码、五次计时和区域编译。编译与即时执行的最大绝对误差为 4.77e-7。 |
+| <a id="retest-cuda-2026-12-24-reinforcement-learning"></a>[强化学习](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/reinforcement_learning) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 补齐离线权重索引后，适配版使用预训练权重完成 Push-T 和 Hopper 推理。两种引导强度下的 Hopper 各运行三步，均未回退到 CPU。 |
+| <a id="retest-cuda-2026-12-24-research-projects"></a>[研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | 部分通过 | 小模型适配测试覆盖 VAE 编解码及五条两步训练路径，包括 Huber 文生图、DreamBooth、LoRA、多词元文本反演和 DPO。其余项目未测。 |
+| <a id="retest-cuda-2026-12-24-server-async"></a>[异步服务端](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server-async) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 适配版使用本地生成的小模型和 DavyMorgan/tiny-sd35-pipe，核验并发请求生成的 PNG、错误响应及清理。未测默认的 SD3.5 Medium。 |
