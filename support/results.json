@@ -1481,6 +1481,63 @@
           "exit_code": 1
         }
       }
+    },
+    {
+      "date": "2026-12-29",
+      "device": "cuda",
+      "framework_commit": "21bca83382130f88460de21ec8d7ca247475d5b7",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "device_count": 1,
+      "driver": "580.178.04",
+      "runs": {
+        "examples/cogvideo": {
+          "outcome": "adapted",
+          "exit_code": 0,
+          "scope": {
+            "zh": "缩放前将视频帧移至训练设备。2B 和小模型文生视频、小模型图生视频均完成两步 LoRA 训练，重载后各生成 8 帧。2B 基础推理首次失败，切换节点并关闭异步执行后生成 8 帧 192×128 视频。",
+            "en": "Frames moved to the training device before resizing. Both 2B and tiny text-to-video runs and the tiny image-to-video run trained LoRA for two steps and generated eight frames each after reloading. Initial 2B base inference failed. A synchronous retry on another node produced eight 192×128 frames."
+          },
+          "evidence_sha256": {
+            "patches/cogvideo.patch": "bf2f08b5a87b526c206dfa3b4e808e0083c6de112fd413be7197fbba16319d9d",
+            "tasks/cogvideo/run-315981/t2v.json": "56dea9d3c81688635510ba9d5490d4053b9779b80d14c56dce583fcb048ce83d",
+            "tasks/cogvideo/run-315981/i2v.json": "f3962c34c18d2bd6c75d4952dc7f9e3425d4b97e54ee91be0dae7a51987a758f",
+            "tasks/cogvideo/run-315981-2b/t2v.json": "6730b838541bfe0d22786f85252646485b2f0b6345c032cf910750e69e15802e",
+            "tasks/cogvideo/run-315981-2b/base.json": "a94d68e3314f353b1fa3b6a5f63f07cf6f5a45b75aff76fe23b5cdd840996546",
+            "tasks/cogvideo/exit-315981": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "examples/cogview4-control": {
+          "outcome": "adapted",
+          "exit_code": 0,
+          "scope": {
+            "zh": "原脚本在短提示词下复现掩码长度冲突。按编码长度补齐掩码后，小模型在短提示词和长度对齐的输入下各训练两步，分别更新全部 44 个张量。未测 6B。",
+            "en": "Short prompts reproduced the mask length mismatch in the original script. After padding masks to the encoded length, the tiny model trained for two steps each on short and length-aligned prompts. Both runs updated all 44 tensors. The 6B model was untested."
+          },
+          "evidence_sha256": {
+            "patches/cogview4.patch": "61c7707638d35c2f808642d9cb7db4c354097795f05a3adc2c4ad66c888a5e51",
+            "tasks/cogview4/run-315734/short-original/exit-code": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "tasks/cogview4/run-315734/short-fixed/verified.json": "7108bb96bf9a760774d92e320a02213ed14d0f3316120c1cbc8d07c05c761b01",
+            "tasks/cogview4/run-315734/verified.json": "d7a4c74d2319bc33454daf808b84107fe68eeeda7bb3df10d5514abdbe8b764e",
+            "tasks/cogview4/exit-315734": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "examples/cosmos3": {
+          "outcome": "adapted",
+          "exit_code": 0,
+          "scope": {
+            "zh": "仅对音频分词器关闭低内存加载。离线小模型的命令行、文生视频和图生视频各输出 5 帧 32×32 视频，后两项按小模型调整 VAE 倍率。未测 Nano。",
+            "en": "Low-memory loading was disabled only for the audio tokenizer. The offline tiny model produced five 32×32 frames each in CLI, text-to-video and image-to-video runs. The latter two adjusted the VAE scale for the tiny model. Nano was untested."
+          },
+          "evidence_sha256": {
+            "patches/cosmos3.patch": "659042e4fa64786fac878e24aa073c2d817eb8a357ecc294372d376a77d93ba8",
+            "tasks/cosmos3/run-315734/tiny/sample.json": "a4f42b84b8765f8f7985f9685089c840ab01ea857eb9d064c8fb100fa69d4610",
+            "tasks/cosmos3/run-315734/t2v/sample.json": "023cbe463c20b6d66c5ab0f8a41c72d20151aeda63063c32b6183ecc67a21c2b",
+            "tasks/cosmos3/run-315734/i2v/sample.json": "997b78258d54640086ae0a743b19cc26371b5793085df2f42bba9cbb2a3fcc95",
+            "tasks/cosmos3/exit-315734": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      }
     }
   ]
 }
