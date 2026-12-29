@@ -1273,6 +1273,214 @@
         }
       },
       "driver": "580.178.04"
+    },
+    {
+      "date": "2026-12-29",
+      "device": "cpu",
+      "framework_commit": "55c0bf504f96e8297d5fb2804a2b425aef285e74",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "hardware": "AMD EPYC 9554",
+      "device_count": 1,
+      "runs": {
+        "examples/advanced_diffusion_training": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "SD 1.5 的高级 DreamBooth LoRA 脚本用小模型训练两步，参数有更新。",
+            "en": "Two steps of the advanced SD 1.5 DreamBooth LoRA script updated parameters on a tiny model."
+          },
+          "evidence_sha256": {
+            "first/advanced/audit/summary.json": "6ef6a85722dcaf0a5e04967f79d6d759e857241cd71bc87fa60e2e21b4434931"
+          },
+          "exit_code": 0
+        },
+        "examples/community": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "小型 StableDiffusionMegaPipeline 完成两步文生图，输出 64×64 图像。仅覆盖这一条社区管线。",
+            "en": "The StableDiffusionMegaPipeline community example generated a 64×64 image in two steps with tiny components. Only this pipeline was tested."
+          },
+          "evidence_sha256": {
+            "second/community/audit/summary.json": "28f2de80af5554d1948ebc5977c3c6c4c1d7a1f1d86b818917c95bc708ee4f25",
+            "second/community/community.png": "db3156ee53044c7f9f5352a61fcd7d51c1e58916cd14c04c7157a813e812a93b"
+          },
+          "exit_code": 0
+        },
+        "examples/consistency_distillation": {
+          "outcome": "partial",
+          "scope": {
+            "zh": "小型 SDXL LCM LoRA 使用中心裁剪训练两步并更新参数。随机裁剪仍因 PIL 图像不支持下标访问而失败。",
+            "en": "Tiny SDXL LCM LoRA training updated parameters in two steps with center cropping. Random cropping still failed when indexing a PIL image."
+          },
+          "evidence_sha256": {
+            "second/consistency/audit/summary.json": "a67150809c399b52f8cf0e05228c1524c516866522e1dad777b1437dbe3bafa2",
+            "first/consistency/log": "cb543baca21e5c8aac62436629ceefbd77e06419aad12b8ac0633e1633bf76f0"
+          }
+        },
+        "examples/controlnet": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "小型 ControlNet 用配对图像训练两步，参数有更新并保存了权重。",
+            "en": "Two steps on paired images updated the tiny ControlNet and saved its weights."
+          },
+          "evidence_sha256": {
+            "first/controlnet/audit/summary.json": "7fd939f0408d377cd87b3dfbf6b102117b930287f18a74b7f5fbbc00414ff46c"
+          },
+          "exit_code": 0
+        },
+        "examples/custom_diffusion": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "小模型训练两步，保存了自定义注意力权重和新增词元的嵌入。",
+            "en": "Two steps on a tiny model saved the custom attention weights and the new token embedding."
+          },
+          "evidence_sha256": {
+            "first/custom/audit/summary.json": "7c738acda3b5b9d7ce1145ef55e33fba502f3eee240638b5f0e12040564a42d8"
+          },
+          "exit_code": 0
+        },
+        "examples/discrete_diffusion": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "LLaDA2 脚本使用随机初始化的小型 Qwen2 和模拟数据训练两步，参数有更新。",
+            "en": "The LLaDA2 script updated a randomly initialized tiny Qwen2 model in two steps on synthetic data."
+          },
+          "evidence_sha256": {
+            "first/discrete/audit/summary.json": "5256c8f784653ae1e19d116c6a42bff6d5d5fb75de8fb008eaeaaac4818164c6"
+          },
+          "exit_code": 0
+        },
+        "examples/inference": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "使用示例入口提供的管线和小模型，图生图和局部重绘各生成一张 64×64 图像。",
+            "en": "The image-to-image and inpainting pipelines loaded from the example entry points each produced a 64×64 image with a tiny model."
+          },
+          "evidence_sha256": {
+            "first/inference/audit/summary.json": "7ead2d072bc6e531ce6c4768530589bccde7aec624e83ae504a6cca7c05a3feb",
+            "first/inference/image_to_image.png": "1de3d45726c33705a49c62eea6aecf2cf863d15025a3d55965f6989b3d07ad0d",
+            "first/inference/inpainting.png": "baac0ed3c437110aeb8726faf0d4f531c5f6d34a1226b8b212154e6d6a18e196"
+          },
+          "exit_code": 0
+        },
+        "examples/instruct_pix2pix": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "小模型用配对图像和编辑指令训练两步，参数有更新并保存了模型。",
+            "en": "Two steps with paired images and editing instructions updated and saved the tiny model."
+          },
+          "evidence_sha256": {
+            "first/instruct/audit/summary.json": "2ba74bdff6574bdc934c7d668f6542426468e1d7dc3fb63bcaae88d977be97e0"
+          },
+          "exit_code": 0
+        },
+        "examples/kandinsky2_2": {
+          "outcome": "adapted",
+          "scope": {
+            "zh": "两个官方 LoRA 脚本改用 PEFT，Prior 和 Decoder 小模型各训练两步。独立进程回读的 56 个张量全部一致，两阶段推理生成 32×32 图像。",
+            "en": "With PEFT in both upstream LoRA scripts, the tiny prior and decoder trained for two steps each. All 56 adapter tensors matched after reloading in a separate process. Two-stage inference produced a 32×32 image."
+          },
+          "evidence_sha256": {
+            "first/prior/audit/summary.json": "fc5b916805f409a95e06fb9ae33e1d535d084ea79927de73f9bd3ab0c5f3c5d3",
+            "first/decoder/audit/summary.json": "79435464e5693b140b7d68fb3d89079c3ee225405bdc14adde5d31b0f36cb855",
+            "first/inference.json": "adcefc81c214af74a6f14f9e1065231d1bd7909301c7c4df31fdfe2054253827",
+            "first/sample.png": "ea771ce013c5e33322b948334c7c6bdec62631192008723a0dfe22c7e1b95b43"
+          }
+        },
+        "examples/research_projects": {
+          "outcome": "partial",
+          "scope": {
+            "zh": "小模型完成 11 条两步训练、VAE 编解码及 27 项组件检查。44 个入口均通过帮助命令检查。3 条 ONNX Runtime 示例和 BF16 文本反演改用计图运行，未验证原生 ONNX Runtime、IPEX 等后端。",
+            "en": "Tiny models completed 11 two-step training runs, a VAE round trip and 27 component checks. All 44 help commands passed. Three ONNX Runtime examples and BF16 textual inversion ran via Jittor. Native ONNX Runtime, IPEX and other specialized backends remain unverified."
+          },
+          "evidence_sha256": {
+            "research-final/scan.json": "d23091a34f05f1eb0c62a29e793835777056af1b31ec1933f850b5aae3134354",
+            "research-final/components.json": "8ae9c841354be8529362a85bc83658b74b7b2c4946e11327615778c133497d9d",
+            "research-final/broad2/breadth.json": "2a4cdfaf06c28f616b802ffeda7b8a1f70b8c4783c2f105aaf1cae1c5b65a52a",
+            "research-final/visual1/vision.json": "0bda6f8d70f8d9bd09c828f30efc53bca61b1c6d1b0e9f7ea9a1c1681047364f",
+            "research-final/add2/rae.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "research-final/add2/peft.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "research-final/intel.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "rp-cpu-outputs.sha256": "ff19d3ef182b91231e52e72bbe5f8343f60d3b6126836fe38429d26366f11856",
+            "add-outputs.sha256": "f8794a3ef9bd5a86cf7ebb8b54c199f5981ecf5fda194a5a7d3866c87738d44b"
+          }
+        },
+        "examples/server": {
+          "outcome": "adapted",
+          "scope": {
+            "zh": "服务端增加 CPU 分支后，FastAPI 测试客户端用小型 SD3 生成并下载了 32×32 图像。",
+            "en": "With a CPU branch added to the server, the FastAPI test client generated and downloaded a 32×32 image using a tiny SD3 model."
+          },
+          "evidence_sha256": {
+            "first/server/audit/summary.json": "73c042b788c728907c7ce6ee204550138942115acaa30f96dc5af1b7209eea26",
+            "first/server/response.png": "458747759e381b93b96acaea86364fbba4bc62289f141ec466126964cec277c6"
+          },
+          "exit_code": 0
+        },
+        "examples/t2i_adapter": {
+          "outcome": "adapted",
+          "scope": {
+            "zh": "将小型适配器的下采样倍率调整为 4 以匹配小型 SDXL，训练两步并更新参数。",
+            "en": "Setting the adapter downsampling factor to 4 matched the tiny SDXL model. Two training steps updated the adapter."
+          },
+          "evidence_sha256": {
+            "third/adapter/audit/summary.json": "b9bc80c1397b96f842ec64a9b38a229436e12d7c20e005d5411f5238880e1b31"
+          },
+          "exit_code": 0
+        },
+        "examples/unconditional_image_generation": {
+          "outcome": "passed",
+          "scope": {
+            "zh": "小型 UNet 完成两步训练和采样，保存了模型权重。",
+            "en": "A tiny UNet completed two training steps and sampling, and saved its weights."
+          },
+          "evidence_sha256": {
+            "second/unconditional/audit/summary.json": "b47b7fcc29dae0756a9a277332848547e22701039783e9e3c6877f9c5d33215a"
+          },
+          "exit_code": 0
+        },
+        "examples/vqgan": {
+          "outcome": "adapted",
+          "scope": {
+            "zh": "小型生成器和判别器各更新一次，判别器的 14 个张量回读一致。离线测试使用冻结的随机初始化 ResNet18 提取特征，未覆盖默认的预训练 VGG19。",
+            "en": "The tiny generator and discriminator each updated once. All 14 discriminator tensors matched after reloading. The offline run used a frozen, randomly initialized ResNet18 for features. The default pretrained VGG19 was untested."
+          },
+          "evidence_sha256": {
+            "vq4/vqgan/audit/summary.json": "b2d8c154f3b2fde7b2971d7455bc4f05dceb5b1706e50505d9fbeaafecafa9fe",
+            "vq4/vqgan/log": "c7d3092bdc179386bc989eaebe7c9dd836f1ddab6b4c70ed304eb5f38b4f1784"
+          },
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "device": "cuda",
+      "framework_commit": "55c0bf504f96e8297d5fb2804a2b425aef285e74",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "device_count": 1,
+      "runs": {
+        "examples/research_projects": {
+          "outcome": "partial",
+          "scope": {
+            "zh": "显式选择 CUDA 后，小模型完成 10 条两步训练及 VAE 编解码。44 个入口均通过帮助命令检查。27 项组件检查分次通过。GLIGEN 在独立同步进程中通过，异步非法内存访问仍未解决。PixArt 改用等价的 GELU 近似公式。未覆盖全部后端训练。",
+            "en": "With CUDA selected explicitly, tiny models completed 10 two-step training runs and a VAE round trip. All 44 help commands passed. The 27 component checks passed across separate runs. GLIGEN passed in a synchronous process, with the asynchronous illegal memory access unresolved. PixArt used an equivalent GELU approximation. Full training across all backends remains unverified."
+          },
+          "evidence_sha256": {
+            "research-316169/corrected/scan.json": "d23091a34f05f1eb0c62a29e793835777056af1b31ec1933f850b5aae3134354",
+            "research-316169/corrected/components.json": "e360627e2283d5bf192d9bbc7ed3e9548b06d0c04cbedf0a6d6b717368df5102",
+            "research-316169/corrected/breadth.json": "bb67d998ccd7abf0eb2aa2682f0c5f3f1c00db5764c8cda583a7938c89807f76",
+            "research-316169/corrected/fixed.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "gpu-outputs.sha256": "f50c2a24b60ee20afd268c0a9d8bc81709291d97db78e65bf6c6163ec533ec2b",
+            "research-316169/visual1/vision.json": "6b56e01f594c7ba0b0b9f07090048ce76301a1ff9ccbbf54e4a053781794a102",
+            "visual-316282/gligen/vision.json": "da7e7c5648bb1e48ff9f577533a282c7d65cca4e1b74bbe3e58005154edc13fc",
+            "visual-316282/pixart/vision.json": "d2bc52a4d1bfb8c19876f73ca87c8c32b6fd9ededd2128e79fc3b170df871f33",
+            "visual-316393/pixart/vision.json": "7fee00c121732ad1f9b1991457bc93ccd12b362c73cb8b847f6a426dba1fdd77"
+          },
+          "exit_code": 1
+        }
+      }
     }
   ]
 }

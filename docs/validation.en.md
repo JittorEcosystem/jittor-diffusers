@@ -424,6 +424,35 @@ Evidence: `vqgan:cuda` in `support/results.json` (written by `python tools/run_u
 
 Each run covers the listed configuration on one CPU host or one GPU. Partial results include mixed outcomes or coverage of only a subset of research projects.
 
+### CPU · 2026-12-29
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cpu-2026-12-29-advanced-diffusion-training"></a>[Advanced diffusion training](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/advanced_diffusion_training) | 1 × AMD EPYC 9554 | Retest passed | Two steps of the advanced SD 1.5 DreamBooth LoRA script updated parameters on a tiny model. |
+| <a id="retest-cpu-2026-12-29-community"></a>[Community examples](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/community) | 1 × AMD EPYC 9554 | Retest passed | The StableDiffusionMegaPipeline community example generated a 64×64 image in two steps with tiny components. Only this pipeline was tested. |
+| <a id="retest-cpu-2026-12-29-consistency-distillation"></a>[Consistency distillation](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/consistency_distillation) | 1 × AMD EPYC 9554 | Partial pass | Tiny SDXL LCM LoRA training updated parameters in two steps with center cropping. Random cropping still failed when indexing a PIL image. |
+| <a id="retest-cpu-2026-12-29-controlnet"></a>[ControlNet](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/controlnet) | 1 × AMD EPYC 9554 | Retest passed | Two steps on paired images updated the tiny ControlNet and saved its weights. |
+| <a id="retest-cpu-2026-12-29-custom-diffusion"></a>[Custom diffusion](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/custom_diffusion) | 1 × AMD EPYC 9554 | Retest passed | Two steps on a tiny model saved the custom attention weights and the new token embedding. |
+| <a id="retest-cpu-2026-12-29-discrete-diffusion"></a>[Discrete diffusion](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/discrete_diffusion) | 1 × AMD EPYC 9554 | Retest passed | The LLaDA2 script updated a randomly initialized tiny Qwen2 model in two steps on synthetic data. |
+| <a id="retest-cpu-2026-12-29-inference"></a>[Inference](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/inference) | 1 × AMD EPYC 9554 | Retest passed | The image-to-image and inpainting pipelines loaded from the example entry points each produced a 64×64 image with a tiny model. |
+| <a id="retest-cpu-2026-12-29-instruct-pix2pix"></a>[InstructPix2Pix](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/instruct_pix2pix) | 1 × AMD EPYC 9554 | Retest passed | Two steps with paired images and editing instructions updated and saved the tiny model. |
+| <a id="retest-cpu-2026-12-29-kandinsky2-2"></a>[Kandinsky 2.2](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/kandinsky2_2) | 1 × AMD EPYC 9554 | Passed with changes | With PEFT in both upstream LoRA scripts, the tiny prior and decoder trained for two steps each. All 56 adapter tensors matched after reloading in a separate process. Two-stage inference produced a 32×32 image. |
+| <a id="retest-cpu-2026-12-29-research-projects"></a>[Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × AMD EPYC 9554 | Partial pass | Tiny models completed 11 two-step training runs, a VAE round trip and 27 component checks. All 44 help commands passed. Three ONNX Runtime examples and BF16 textual inversion ran via Jittor. Native ONNX Runtime, IPEX and other specialized backends remain unverified. |
+| <a id="retest-cpu-2026-12-29-server"></a>[Server](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/server) | 1 × AMD EPYC 9554 | Passed with changes | With a CPU branch added to the server, the FastAPI test client generated and downloaded a 32×32 image using a tiny SD3 model. |
+| <a id="retest-cpu-2026-12-29-t2i-adapter"></a>[T2I-Adapter](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/t2i_adapter) | 1 × AMD EPYC 9554 | Passed with changes | Setting the adapter downsampling factor to 4 matched the tiny SDXL model. Two training steps updated the adapter. |
+| <a id="retest-cpu-2026-12-29-unconditional-image-generation"></a>[Unconditional image generation](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/unconditional_image_generation) | 1 × AMD EPYC 9554 | Retest passed | A tiny UNet completed two training steps and sampling, and saved its weights. |
+| <a id="retest-cpu-2026-12-29-vqgan"></a>[VQGAN](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/vqgan) | 1 × AMD EPYC 9554 | Passed with changes | The tiny generator and discriminator each updated once. All 14 discriminator tensors matched after reloading. The offline run used a frozen, randomly initialized ResNet18 for features. The default pretrained VGG19 was untested. |
+
+### NVIDIA / CUDA · 2026-12-29
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-29-research-projects"></a>[Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | Partial pass | With CUDA selected explicitly, tiny models completed 10 two-step training runs and a VAE round trip. All 44 help commands passed. The 27 component checks passed across separate runs. GLIGEN passed in a synchronous process, with the asynchronous illegal memory access unresolved. PixArt used an equivalent GELU approximation. Full training across all backends remains unverified. |
+
 ### CPU · 2026-12-28
 
 [Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
