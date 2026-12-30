@@ -1538,6 +1538,85 @@
           }
         }
       }
+    },
+    {
+      "date": "2026-12-29",
+      "round": 2,
+      "device": "cpu",
+      "framework_commit": "55c0bf504f96e8297d5fb2804a2b425aef285e74",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "hardware": "AMD EPYC 9554",
+      "device_count": 1,
+      "runs": {
+        "examples/consistency_distillation": {
+          "outcome": "adapted",
+          "exit_code": 0,
+          "scope": {
+            "zh": "小型 SDXL LCM LoRA 保留随机采样坐标，改用 PIL 裁剪。原样本随机裁剪、非方图随机裁剪和中心裁剪各训练两步，参数均有更新并保存了权重。12 组裁剪结果与对应像素切片一致。",
+            "en": "The tiny SDXL LCM LoRA example used PIL with the original sampled coordinates. Random crops on the original and rectangular inputs and a center-crop control each completed two training steps, updated parameters and saved weights. All 12 crop checks matched the expected pixel slices."
+          },
+          "evidence_sha256": {
+            "records/random.patch": "e2de5625d65ee69f33258c91e13a67921332765ee225b1c7f36dde46d381c696",
+            "records/crop-check.txt": "a8a17dd429ba03012f5538d0768cc1aec38e169cdcb49f979a29ec9d0e005764",
+            "records/crop-weights.sha256": "f7e3fc7e3de9bbc2370ce9e818d461541ff16075c9218a163294f6131ac58ccd",
+            "records/random/audit/summary.json": "a181c4f568c9828a9369701f2ff776c0bfacf4294c5ee26ed9d372202e3e2117",
+            "records/wide/audit/summary.json": "5cdfa27caa66946ad379ae24f5b82334602ebc03e51e9c18ee2b29e38d580577",
+            "records/center/audit/summary.json": "8b18bbcc2d4fd0ddbc9f5d770a5606d13ceca1987f2bc1121a1931beec9726b5"
+          }
+        },
+        "examples/research_projects": {
+          "outcome": "adapted",
+          "exit_code": 0,
+          "scope": {
+            "zh": "清单内 44 个入口均完成单设备小模型测试，含 43 个两步训练和 1 个 VAE 编解码。沿用前轮 11 项，另 33 项均记录两次非零参数更新。33 项中包含 BF16 文本反演复测。FLUX 使用 FP32，Sana 用中心差分近似方向导数。未验证原生分布式、量化、第三方后端或完整训练。",
+            "en": "All 44 listed entry points ran on one device with tiny models, covering 43 two-step training runs and one VAE round trip. We retained 11 earlier results and measured two nonzero parameter updates for each of the other 33. The 33 include a BF16 textual inversion rerun. FLUX used FP32 and Sana approximated the directional derivative with central differences. Native distributed execution, quantization, third-party backends and full training remain unverified."
+          },
+          "evidence_sha256": {
+            "report.json": "0446be4816e6b7e11bba1a6d65b51586f54a7abceaa7a6a2642d5fb10df89833",
+            "cases.md": "c0fff74ce509f0b68822ac6ecce6928c2c3d2148b08e260a359c00f7d98908e2",
+            "audit.py": "97a2e4d8ab0394efd8c9a2518b9476ee8fd554f1d75d64dbd1582ccf9781158a",
+            "records/Y/full.patch": "f89c214b84723fb9919acea912195ce46bd28d4670284088cbffb549750a89fe",
+            "records/W-artifacts.sha256": "efeb88ac7f9d32625ce4a9115173fbc07fed57c3cee7a56ceb53d3a4b71b8712",
+            "records/X-artifacts.sha256": "ac521eae0e2bb64d7bcd7aebf9a02fc227580b6acb3505ed1a5b7be76284ebc4",
+            "records/W/full.patch": "0682805e1f103a416b521a41843b6d572e3083cb5e2b5410ba47701146d6d42b",
+            "records/X/full.patch": "0cb7cee44ea234f2f4891d70dda24d5bf6c99f1085b6192a67689f2d588283f2",
+            "observe.py": "dd5e67304ff0d13ccf157972f02091e5a930bdedd5f23b7b9c2bd4dc68c3f4e0"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "round": 2,
+      "device": "cuda",
+      "framework_commit": "55c0bf504f96e8297d5fb2804a2b425aef285e74",
+      "upstream_commit": "e84bda1c0005da3f48cc4c899635438cb0aa13c1",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "device_count": 1,
+      "driver": "580.178.04",
+      "runs": {
+        "examples/research_projects": {
+          "outcome": "adapted",
+          "exit_code": 0,
+          "scope": {
+            "zh": "清单内 44 个入口均完成单设备小模型测试，含 43 个两步训练和 1 个 VAE 编解码。沿用前轮 11 项，另 33 项均记录两次非零参数更新。同步执行，AutoencoderKL、FLUX 和 Sana 修复后分次通过。GLIGEN 异步执行问题仍未确认解决。FLUX 使用 FP32，Sana 用中心差分近似方向导数。未验证原生分布式、量化、第三方后端或完整训练。",
+            "en": "All 44 listed entry points ran on one device with tiny models, covering 43 two-step training runs and one VAE round trip. We retained 11 earlier results and measured two nonzero parameter updates for each of the other 33. Synchronous retries passed after fixes to AutoencoderKL, FLUX and Sana. The asynchronous GLIGEN failure remains unresolved. FLUX used FP32 and Sana approximated the directional derivative with central differences. Native distributed execution, quantization, third-party backends and full training remain unverified."
+          },
+          "evidence_sha256": {
+            "report.json": "0446be4816e6b7e11bba1a6d65b51586f54a7abceaa7a6a2642d5fb10df89833",
+            "cases.md": "c0fff74ce509f0b68822ac6ecce6928c2c3d2148b08e260a359c00f7d98908e2",
+            "audit.py": "97a2e4d8ab0394efd8c9a2518b9476ee8fd554f1d75d64dbd1582ccf9781158a",
+            "records/317265/full.patch": "f89c214b84723fb9919acea912195ce46bd28d4670284088cbffb549750a89fe",
+            "records/gpu-artifacts.sha256": "fc5f9f07215914512cd2069b1948a2113106d6854c8708613bb0c43427fcdf07",
+            "records/gpu2-artifacts.sha256": "529219f19cfe861a04607150296785cbb574a53c72ff1f82fcdf397c707fd8c6",
+            "records/gpu3-artifacts.sha256": "dc839ca49898d350703d7fbbaeaee5caa878c287d436cab9e11914ef50175e96",
+            "records/317265/11/audit/gelu.json": "2f6dd8a4d27b4333765238c513d0ced5ef50ea779291597e1468063e5e143321",
+            "records/317265/32/audit/gelu.json": "2f6dd8a4d27b4333765238c513d0ced5ef50ea779291597e1468063e5e143321",
+            "gpu_observe.py": "d0d0450985a3bb814bafc8ab2106cd32f020ae3b5df56848aee2b935a540e633",
+            "gelu_fix.py": "fbe014f8fc5b51ba2be964278113d9ca5fb75671f3ec89e1ac7dae0bede742ac"
+          }
+        }
+      }
     }
   ]
 }

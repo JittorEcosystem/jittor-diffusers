@@ -32,6 +32,7 @@ LABELS = {
         "validation": "验证记录",
         "tasks": "任务",
         "retest": "CPU 与 CUDA 复测记录",
+        "round": "第 %d 轮",
         "retest_note": "各批次只覆盖所列配置。CPU 按单台主机记录，CUDA 按单张显卡记录。部分通过包括同一任务中有成功和失败的路径，或只覆盖部分研究项目。",
         "observation": "运行范围与结果",
         "retest_passed": "复测通过",
@@ -68,6 +69,7 @@ LABELS = {
         "validation": "Validation",
         "tasks": "Task",
         "retest": "CPU and CUDA retests",
+        "round": "Round %d",
         "retest_note": "Each run covers the listed configuration on one CPU host or one GPU. Partial results include mixed outcomes or coverage of only a subset of research projects.",
         "observation": "Configuration and observations",
         "retest_passed": "Retest passed",
@@ -197,8 +199,11 @@ def check(scope, tasks, results, lock, compat, suites):
         if not batch.get("hardware") or not batch.get("runs"):
             raise ValueError("retest needs hardware and runs")
         date = datetime.date.fromisoformat(batch.get("date", ""))
+        sequence = batch.get("round", 1)
+        if type(sequence) is not int or sequence < 1:
+            raise ValueError("retest round must be a positive integer")
         for path, run in batch["runs"].items():
-            key = (date, device, path)
+            key = (date, sequence, device, path)
             if key in seen or path not in tasks or run.get("outcome") not in RETEST_OUTCOMES:
                 raise ValueError("invalid or duplicate retest for " + path)
             seen.add(key)
@@ -307,8 +312,14 @@ def unit_cells(results, words):
     return cells
 
 
+def retest_order(batch):
+    return datetime.date.fromisoformat(batch["date"]), batch.get("round", 1)
+
+
 def retest_anchor(batch, case):
-    return "retest-%s-%s-%s" % (batch["device"], batch["date"], case["id"])
+    sequence = batch.get("round", 1)
+    suffix = "-r%d" % sequence if sequence > 1 else ""
+    return "retest-%s-%s-%s%s" % (batch["device"], batch["date"], case["id"], suffix)
 
 
 def support_page(scope, tasks, results, lock, compat, suites, language):
@@ -321,7 +332,7 @@ def support_page(scope, tasks, results, lock, compat, suites, language):
     by_example = {case.get("example"): case for case in scope["cases"]}
     page = "validation.en.md" if language == "en" else "validation.md"
     latest = {}
-    for batch in sorted(results.get("example_retests", []), key=lambda b: b["date"]):
+    for batch in sorted(results.get("example_retests", []), key=retest_order):
         for path, run in batch["runs"].items():
             label = words["retest_" + run["outcome"]]
             anchor = retest_anchor(batch, by_example[path])
@@ -403,11 +414,14 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
     if batches:
         lines += ["", '<a id="example-retests"></a>', "", "## " + words["retest"], "",
                   words["retest_note"]]
-    for batch in sorted(batches, key=lambda b: b["date"], reverse=True):
+    for batch in sorted(batches, key=retest_order, reverse=True):
         commit = batch["framework_commit"]
         if batch.get("anchor"):
             lines += ["", '<a id="%s"></a>' % batch["anchor"]]
-        lines += ["", "### %s · %s" % (device_label(batch["device"]), batch["date"]), "",
+        heading = "### %s · %s" % (device_label(batch["device"]), batch["date"])
+        if batch.get("round", 1) > 1:
+            heading += " · " + words["round"] % batch["round"]
+        lines += ["", heading, "",
                   "[Jittor `%s`](https://github.com/Jittor/jittor/commit/%s) · Diffusers `%s`"
                   % (commit[:12], commit, batch["upstream_commit"][:12]), "",
                   "| %s | %s | %s | %s |" % (words["tasks"], words["device"], words["result"], words["observation"]),

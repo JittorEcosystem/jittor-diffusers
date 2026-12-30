@@ -424,6 +424,23 @@
 
 各批次只覆盖所列配置。CPU 按单台主机记录，CUDA 按单张显卡记录。部分通过包括同一任务中有成功和失败的路径，或只覆盖部分研究项目。
 
+### CPU · 2026-12-29 · 第 2 轮
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cpu-2026-12-29-consistency-distillation-r2"></a>[一致性蒸馏](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/consistency_distillation) | 1 × AMD EPYC 9554 | 适配通过 | 小型 SDXL LCM LoRA 保留随机采样坐标，改用 PIL 裁剪。原样本随机裁剪、非方图随机裁剪和中心裁剪各训练两步，参数均有更新并保存了权重。12 组裁剪结果与对应像素切片一致。 |
+| <a id="retest-cpu-2026-12-29-research-projects-r2"></a>[研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × AMD EPYC 9554 | 适配通过 | 清单内 44 个入口均完成单设备小模型测试，含 43 个两步训练和 1 个 VAE 编解码。沿用前轮 11 项，另 33 项均记录两次非零参数更新。33 项中包含 BF16 文本反演复测。FLUX 使用 FP32，Sana 用中心差分近似方向导数。未验证原生分布式、量化、第三方后端或完整训练。 |
+
+### NVIDIA / CUDA · 2026-12-29 · 第 2 轮
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| 任务 | 设备 | 结果 | 运行范围与结果 |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-29-research-projects-r2"></a>[研究项目](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | 适配通过 | 清单内 44 个入口均完成单设备小模型测试，含 43 个两步训练和 1 个 VAE 编解码。沿用前轮 11 项，另 33 项均记录两次非零参数更新。同步执行，AutoencoderKL、FLUX 和 Sana 修复后分次通过。GLIGEN 异步执行问题仍未确认解决。FLUX 使用 FP32，Sana 用中心差分近似方向导数。未验证原生分布式、量化、第三方后端或完整训练。 |
+
 ### CPU · 2026-12-29
 
 [Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
