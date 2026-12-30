@@ -424,6 +424,23 @@ Evidence: `vqgan:cuda` in `support/results.json` (written by `python tools/run_u
 
 Each run covers the listed configuration on one CPU host or one GPU. Partial results include mixed outcomes or coverage of only a subset of research projects.
 
+### CPU · 2026-12-29 · Round 2
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cpu-2026-12-29-consistency-distillation-r2"></a>[Consistency distillation](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/consistency_distillation) | 1 × AMD EPYC 9554 | Passed with changes | The tiny SDXL LCM LoRA example used PIL with the original sampled coordinates. Random crops on the original and rectangular inputs and a center-crop control each completed two training steps, updated parameters and saved weights. All 12 crop checks matched the expected pixel slices. |
+| <a id="retest-cpu-2026-12-29-research-projects-r2"></a>[Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × AMD EPYC 9554 | Passed with changes | All 44 listed entry points ran on one device with tiny models, covering 43 two-step training runs and one VAE round trip. We retained 11 earlier results and measured two nonzero parameter updates for each of the other 33. The 33 include a BF16 textual inversion rerun. FLUX used FP32 and Sana approximated the directional derivative with central differences. Native distributed execution, quantization, third-party backends and full training remain unverified. |
+
+### NVIDIA / CUDA · 2026-12-29 · Round 2
+
+[Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`
+
+| Task | Device | Result | Configuration and observations |
+| --- | --- | --- | --- |
+| <a id="retest-cuda-2026-12-29-research-projects-r2"></a>[Research projects](https://github.com/huggingface/diffusers/tree/e84bda1c0005da3f48cc4c899635438cb0aa13c1/examples/research_projects) | 1 × NVIDIA GeForce RTX 4090 | Passed with changes | All 44 listed entry points ran on one device with tiny models, covering 43 two-step training runs and one VAE round trip. We retained 11 earlier results and measured two nonzero parameter updates for each of the other 33. Synchronous retries passed after fixes to AutoencoderKL, FLUX and Sana. The asynchronous GLIGEN failure remains unresolved. FLUX used FP32 and Sana approximated the directional derivative with central differences. Native distributed execution, quantization, third-party backends and full training remain unverified. |
+
 ### CPU · 2026-12-29
 
 [Jittor `55c0bf504f96`](https://github.com/Jittor/jittor/commit/55c0bf504f96e8297d5fb2804a2b425aef285e74) · Diffusers `e84bda1c0005`

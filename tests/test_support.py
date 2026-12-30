@@ -48,16 +48,32 @@ class TestSupport(unittest.TestCase):
                     self.assertIn("| %s | %s |" % (label, run["scope"][lang]), evidence)
 
     def test_latest_retests_preserve_device_and_revision_scope(self):
-        page = support_matrix.support_page(*support_matrix.load(), "zh")
+        args = support_matrix.load()
+        page = support_matrix.support_page(*args, "zh")
+        validation = support_matrix.validation_page(*args, "zh")
         rows = {line.split("examples/")[1].split(")")[0]: line for line in page.splitlines()
                 if line.startswith("| [") and "examples/" in line}
         self.assertIn("[适配通过](validation.md#retest-cpu-2026-12-28-cogvideo)", rows["cogvideo"])
         for path in ("cogvideo", "cogview4-control", "cosmos3"):
             self.assertIn("[适配通过](validation.md#retest-cuda-2026-12-29-" + path + ")", rows[path])
         self.assertIn("[复测通过](validation.md#retest-cuda-2026-12-28-", rows["cosmos"])
-        self.assertIn("[部分通过](validation.md#retest-cuda-2026-12-29-", rows["research_projects"])
-        self.assertIn("[部分通过](validation.md#retest-cpu-2026-12-29-", rows["consistency_distillation"])
+        for device, path in (("cpu", "consistency_distillation"), ("cpu", "research_projects"),
+                             ("cuda", "research_projects")):
+            anchor = "retest-%s-2026-12-29-%s" % (device, path.replace("_", "-"))
+            self.assertIn("[适配通过](validation.md#%s-r2)" % anchor, rows[path])
+            self.assertIn('<a id="%s"></a>' % anchor, validation)
         self.assertIn("[复测通过](validation.md#retest-cuda-2026-12-24-", rows["amused"])
+
+    def test_same_day_retests_require_distinct_positive_rounds(self):
+        args = support_matrix.load()
+        batch = next(b for b in args[2]["example_retests"] if b.get("round") == 2)
+        for invalid in (0, -1, True, "2"):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "positive integer"):
+                batch["round"] = invalid
+                support_matrix.check(*args)
+        batch.pop("round")
+        with self.assertRaisesRegex(ValueError, "duplicate retest"):
+            support_matrix.check(*args)
 
     def test_retest_rejects_unrelated_upstream(self):
         args = support_matrix.load()
